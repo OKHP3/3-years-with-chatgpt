@@ -14,7 +14,7 @@ Retrospective essay and artifact archive covering three years of professional AI
 [ TODO: Languages, frameworks, key dependencies ]
 
 ## Local Paths
-- **Windows**: `C:\Users\jamie\OKH-Local\Writings\3-years-with-chatgpt`
+- **Windows**: `C:\Users\jamie\OKH-Local\04_GitHub_Mirrors\3-years-with-chatgpt`
 - **Mac**: `/Volumes/OKH-Local/04_GitHub_Mirrors/3-years-with-chatgpt`
 
 ## Key Conventions
