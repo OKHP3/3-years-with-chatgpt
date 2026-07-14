@@ -32,3 +32,5 @@ Retrospective essay and artifact archive covering three years of professional AI
 
 ---
 *Generated: 2026-06-11 | Source: Notion Routing Hub + Local Scans*
+
+## Imported Claude Cowork project instructions
