@@ -1,36 +1,139 @@
 # 3-years-with-chatgpt
 
-## Project Identity
-- **Suite**: OverKill Hill / Writings
-- **Type**: Essay / Long-form
-- **GitHub**: https://github.com/OKHP3/3-years-with-chatgpt
-- **Notion Anchor**: https://app.notion.com/p/fa8ff2044dfd4136b78f791dbef68e2d
-- **Status**: [ TODO: Active / In Development / Archived / On Hold ]
+## Project identity
 
-## Purpose
-Retrospective essay and artifact archive covering three years of professional AI usage. Documents the evolution from novelty to workflow integration.
+- Suite: OverKill Hill / Writings
+- Repository: https://github.com/OKHP3/3-years-with-chatgpt
+- Root: this directory is the single Git repository root.
+- Type: static long-form writing and publication-artifact repository.
+- Current status: publication artifacts are present and renderable. Editorial status, publication status, and revision status are unknown.
+- Related repositories: none identified locally or in repository metadata.
 
-## Tech Stack
-[ TODO: Languages, frameworks, key dependencies ]
+## What this project is
 
-## Local Paths
-- **Windows**: `C:\Users\jamie\OKH-Local\04_GitHub_Mirrors\3-years-with-chatgpt`
-- **Mac**: `/Volumes/OKH-Local/04_GitHub_Mirrors/3-years-with-chatgpt`
+### Confirmed by repository evidence
 
-## Key Conventions
-[ TODO: Branch strategy, naming conventions, anything Codex should know before touching files ]
+The repository contains a long-form AI explainer package. The visible title in the publication is:
 
-## Related Repos
-- None
+> GPTs Unplugged: The Wild Ride of AI Chatbots (and How OverKill Hill Is Pushing the Limits)
 
-## OverKill Hill P3 Brand Rules
-- No em dashes in any generated content
-- Preserve standalone punchy lines — do not consolidate into paragraphs
-- ROY principle: understanding produced / explanation invested — verbosity must earn its space
-- AutoCAD version is R10 (locked, not negotiable)
-- [ TODO: Any repo-specific constraints ]
+The essay explains GPTs and their evolution, compares OpenAI GPTs with Google Gemini Gems and Microsoft Copilot Studio, discusses AI limitations and governance, and presents OverKill Hill P3 tools including Gleefully Tools, BFS, BrandGuard, Foundry, Ask Jamie, HomeEstimate-R, and Unnocked Truth.
 
----
-*Generated: 2026-06-11 | Source: Notion Routing Hub + Local Scans*
+The package includes an editable DOCX, a PDF publication, and eight 1200 x 627 PNG assets that appear intended for a social or LinkedIn series.
 
-## Imported Claude Cowork project instructions
+### Inferred
+
+The likely user value is a shareable, public-facing explanation of generative AI that also introduces OverKill Hill P3's AI work to general readers. The repository name and filenames suggest a three-year ChatGPT retrospective or LinkedIn series, but the current publication text is an AI history and product comparison essay rather than a clearly documented personal retrospective.
+
+### Unknown
+
+- The canonical project title and intended editorial scope.
+- The intended audience and publication channel beyond the artifact names and essay references.
+- Whether the PDF, DOCX, or an untracked external source is the canonical manuscript.
+- Whether the project is active, archived, or awaiting revision.
+- Any longer-term vision or roadmap.
+
+## Scope and boundaries
+
+This repository is an artifact archive, not an application. It has no runtime service, web application source, data store, API implementation, or deployment configuration.
+
+In scope:
+
+- The essay manuscript and its publication exports.
+- The eight numbered PNG assets.
+- Project-level writing guidance and the embedded agent skills under `.agents/skills/`.
+- Editorial, citation, metadata, and rendering checks for these artifacts.
+
+Out of scope unless explicitly requested:
+
+- Building or deploying the external AI tools described in the essay.
+- Reconstructing missing source documents referenced by `file://` citations.
+- Inventing a publication status, source-of-truth workflow, or roadmap.
+- Broad rewrites of the essay when the requested change is only project guidance.
+
+## Repository structure
+
+- `README.md`: repository title only. It is not a complete project overview.
+- `linkedin-series-3-years-with-chatgpt.docx`: editable Word document. It has 197 non-empty paragraphs, no tables, no inline images, no tracked changes, and no comments.
+- `linkedin-series-3-years-with-chatgpt.pdf`: 26-page letter-size PDF produced with WeasyPrint 65.1. Its PDF metadata title is `LinkedIn Series: 3 Years with ChatGPT`, which differs from the visible essay title.
+- `3-years-with-chatgpt-part01.png` through `part08.png`: eight RGB/RGBA social-format images, each 1200 x 627 pixels.
+- `.agents/skills/find-skills/`: guidance for discovering or recommending skills.
+- `.agents/skills/okhp3-notion-capture-router/`: guidance for routing AI conversations into Notion and reconciling them with GitHub.
+- `.agents/skills/okhp3-skill-cataloger/`: local skill cataloger and generator script.
+- `.agents/skills/skill-creator/`: local skill authoring and evaluation toolkit.
+- `CLAUDE.md`: Claude-specific entry point that delegates to this file.
+- `.DS_Store`: tracked macOS metadata artifact. Do not modify it as part of ordinary writing work.
+
+No nested repositories, submodules, source-language files, package manifests, CI files, test configuration, or deployment configuration were found.
+
+## Technology and workflow
+
+The project uses Git and static document formats: Markdown, DOCX/OOXML, PDF, and PNG. There is no application framework or dependency installation workflow in this repository.
+
+The observable publication flow is inferred to be:
+
+1. An external or missing manuscript source is edited or generated.
+2. A DOCX and PDF are produced as publication artifacts.
+3. Eight numbered PNGs are maintained as companion or promotional assets.
+
+The essay describes external web sites, custom GPTs, GitHub Pages, and Ko-fi, but none of those integrations are implemented or configured in this repository. Treat those statements as essay content, not as local system capabilities.
+
+## Local skills
+
+Use a skill's own `SKILL.md` when the task matches that skill. The embedded skills are supporting capabilities, not the project runtime.
+
+The skill cataloger can regenerate a skills inventory when explicitly requested. Do not run it during ordinary essay work because it creates or updates generated catalog files outside the scope of a guidance-only change.
+
+## Conventions for changes
+
+- Do not use em dashes in newly generated content.
+- Preserve standalone punchy lines when editing the essay. Do not consolidate them into paragraphs without an explicit request.
+- Apply the ROY principle: explanation and verbosity should earn their space.
+- Preserve the existing artifact filenames and `part01` through `part08` ordering unless the owner requests a packaging change.
+- Treat the DOCX and PDF as paired publication outputs. If manuscript content changes, identify the real source of truth first and regenerate or update both outputs deliberately.
+- Do not claim that an external tool, integration, or deployment exists based only on prose in the essay.
+- Do not add credentials, private URLs, or sensitive personal information to this guide or to public artifacts.
+- The inherited AutoCAD R10 rule is not relevant to the current artifacts. If AutoCAD material is later added, R10 remains the required version.
+- Branch strategy and commit-message conventions are not documented. Do not invent a repository-specific branching policy.
+
+## Validation
+
+There is no automated test, lint, build, or deployment command in the repository.
+
+For document changes, use these checks as applicable:
+
+```bash
+git status --short
+pdfinfo linkedin-series-3-years-with-chatgpt.pdf
+mkdir -p tmp/pdfs
+pdftoppm -png linkedin-series-3-years-with-chatgpt.pdf tmp/pdfs/page
+```
+
+For DOCX review, use the local Documents skill's `render_docx.py` renderer and inspect the resulting page PNGs. The current DOCX rendered successfully to 28 pages in the local environment, while the committed PDF contains 26 pages. That difference is a known parity risk and should be checked after any content or layout change.
+
+For image changes, verify that all eight assets remain present, ordered, and 1200 x 627 pixels. For guidance-only changes, re-read every changed guidance file and confirm that no project artifact was modified.
+
+## Safe change procedure
+
+1. Check `git status --short` and preserve any existing user changes.
+2. Determine whether the request concerns guidance, manuscript content, publication layout, or promotional assets.
+3. For manuscript work, identify the missing or external source of truth before editing the DOCX or PDF directly.
+4. Make the smallest scoped change. Do not alter dependencies, CI behavior, secrets, or unrelated artifacts.
+5. Render and inspect both document formats when either publication artifact changes.
+6. Recheck filenames, image dimensions, citations, metadata, and page transitions before handoff.
+
+## Known gaps and risks
+
+- The repository name, filenames, PDF metadata, and visible essay title do not agree.
+- `README.md` does not explain the project or how to work with its artifacts.
+- No canonical editable source is present in the repository.
+- The PDF and DOCX have different rendered page counts.
+- The essay contains `file://` references to source PDFs that are not present here, so those citations cannot be validated locally.
+- The essay includes time-sensitive product and platform claims. Fact-check them before republication.
+- A tracked `.DS_Store` is unrelated to the writing package and may be accidental, but cleanup is outside this guidance update.
+
+## Keeping this file current
+
+Update this guide when the canonical title, source format, artifact set, publication workflow, or validation commands change. Keep confirmed facts, inferences, and unknowns labeled so future agents do not turn repository names or essay claims into unsupported project facts.
+
+Last verified: 2026-07-13.
