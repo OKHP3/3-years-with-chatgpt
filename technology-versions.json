@@ -1,0 +1,69 @@
+{
+  "auditedOn": "2026-07-20",
+  "technologies": [
+    {
+      "name": "Git",
+      "role": "Version control",
+      "current": "2.55.0.windows.2 (local environment; not pinned by the repository)",
+      "latestStable": "2.55.0",
+      "source": "https://git-scm.com/",
+      "check": "git"
+    },
+    {
+      "name": "Python",
+      "role": "Runtime for bundled helper scripts",
+      "current": "3.9+ required by the bundled skill cataloger; no repository runtime pin",
+      "latestStable": "3.14.6",
+      "source": "https://www.python.org/downloads/",
+      "check": "python-feature"
+    },
+    {
+      "name": "WeasyPrint",
+      "role": "PDF generation tool documented for the committed PDF",
+      "current": "65.1",
+      "latestStable": "69.0",
+      "source": "https://github.com/Kozea/WeasyPrint/releases",
+      "check": "github-release:Kozea/WeasyPrint"
+    },
+    {
+      "name": "GitHub Actions",
+      "role": "Scheduled technology-version check",
+      "current": "Not previously present; workflow uses actions/checkout@v6 and actions/setup-python@v6",
+      "latestStable": "Tracked by Dependabot GitHub Actions updates",
+      "source": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/auto-update-actions",
+      "check": "dependabot"
+    },
+    {
+      "name": "DOCX/OOXML",
+      "role": "Editable publication artifact format",
+      "current": "Version not exposed by the artifact metadata",
+      "latestStable": "Not applicable to this repository's dependency tracking",
+      "source": "https://www.ecma-international.org/publications-and-standards/standards/ecma-376/",
+      "check": "format"
+    },
+    {
+      "name": "PDF",
+      "role": "Publication artifact format",
+      "current": "Version not exposed by the repository metadata",
+      "latestStable": "Not applicable to this repository's dependency tracking",
+      "source": "https://www.iso.org/standard/75839.html",
+      "check": "format"
+    },
+    {
+      "name": "PNG",
+      "role": "Eight social image assets",
+      "current": "RGB/RGBA, 1200 x 627 pixels; file format version not exposed",
+      "latestStable": "Not applicable to this repository's dependency tracking",
+      "source": "https://www.w3.org/TR/png/",
+      "check": "format"
+    },
+    {
+      "name": "Markdown",
+      "role": "README and project guidance",
+      "current": "No parser or version is pinned",
+      "latestStable": "Not applicable to this repository's dependency tracking",
+      "source": "https://spec.commonmark.org/current/",
+      "check": "format"
+    }
+  ]
+}

@@ -57,6 +57,10 @@ Out of scope unless explicitly requested:
 - `linkedin-series-3-years-with-chatgpt.docx`: editable Word document. It has 197 non-empty paragraphs, no tables, no inline images, no tracked changes, and no comments.
 - `linkedin-series-3-years-with-chatgpt.pdf`: 26-page letter-size PDF produced with WeasyPrint 65.1. Its PDF metadata title is `LinkedIn Series: 3 Years with ChatGPT`, which differs from the visible essay title.
 - `3-years-with-chatgpt-part01.png` through `part08.png`: eight RGB/RGBA social-format images, each 1200 x 627 pixels.
+- `technology-versions.json`: audited technology inventory and release baselines.
+- `scripts/check-technology-versions.py`: dependency-free release drift checker.
+- `.github/workflows/technology-version-check.yml`: weekly scheduled release check.
+- `.github/dependabot.yml`: weekly GitHub Actions update configuration.
 - `.agents/skills/find-skills/`: guidance for discovering or recommending skills.
 - `.agents/skills/okhp3-notion-capture-router/`: guidance for routing AI conversations into Notion and reconciling them with GitHub.
 - `.agents/skills/okhp3-skill-cataloger/`: local skill cataloger and generator script.
@@ -64,11 +68,11 @@ Out of scope unless explicitly requested:
 - `CLAUDE.md`: Claude-specific entry point that delegates to this file.
 - `.DS_Store`: tracked macOS metadata artifact. Do not modify it as part of ordinary writing work.
 
-No nested repositories, submodules, source-language files, package manifests, CI files, test configuration, or deployment configuration were found.
+No nested repositories, submodules, application source tree, package manifests, test configuration, or deployment configuration were found. The repository includes a maintenance-only GitHub Actions workflow.
 
 ## Technology and workflow
 
-The project uses Git and static document formats: Markdown, DOCX/OOXML, PDF, and PNG. There is no application framework or dependency installation workflow in this repository.
+The project uses Git and static document formats: Markdown, DOCX/OOXML, PDF, and PNG. There is no application framework or dependency installation workflow in this repository. A small Python standard-library script and GitHub Actions workflow provide maintenance version checks.
 
 The observable publication flow is inferred to be:
 
@@ -107,6 +111,7 @@ git status --short
 pdfinfo linkedin-series-3-years-with-chatgpt.pdf
 mkdir -p tmp/pdfs
 pdftoppm -png linkedin-series-3-years-with-chatgpt.pdf tmp/pdfs/page
+py scripts/check-technology-versions.py
 ```
 
 For DOCX review, use the local Documents skill's `render_docx.py` renderer and inspect the resulting page PNGs. The current DOCX rendered successfully to 28 pages in the local environment, while the committed PDF contains 26 pages. That difference is a known parity risk and should be checked after any content or layout change.
