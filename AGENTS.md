@@ -6,7 +6,7 @@
 - Repository: https://github.com/OKHP3/3-years-with-chatgpt
 - Root: this directory is the single Git repository root.
 - Type: static long-form writing and publication-artifact repository.
-- Current status: publication artifacts are present and renderable. Editorial status, publication status, and revision status are unknown.
+- Current status: publication artifacts are present and renderable. Editorial work appears paused while repository maintenance continues; publication status and revision status are unknown.
 - Related repositories: none identified locally or in repository metadata.
 
 ## What this project is
@@ -53,7 +53,7 @@ Out of scope unless explicitly requested:
 
 ## Repository structure
 
-- `README.md`: repository title only. It is not a complete project overview.
+- `README.md`: short project overview and technology inventory; it is not a manuscript or editorial brief.
 - `linkedin-series-3-years-with-chatgpt.docx`: editable Word document. It has 197 non-empty paragraphs, no tables, no inline images, no tracked changes, and no comments.
 - `linkedin-series-3-years-with-chatgpt.pdf`: 26-page letter-size PDF produced with WeasyPrint 65.1. Its PDF metadata title is `LinkedIn Series: 3 Years with ChatGPT`, which differs from the visible essay title.
 - `3-years-with-chatgpt-part01.png` through `part08.png`: eight RGB/RGBA social-format images, each 1200 x 627 pixels.
@@ -61,10 +61,7 @@ Out of scope unless explicitly requested:
 - `scripts/check-technology-versions.py`: dependency-free release drift checker.
 - `.github/workflows/technology-version-check.yml`: weekly scheduled release check.
 - `.github/dependabot.yml`: weekly GitHub Actions update configuration.
-- `.agents/skills/find-skills/`: guidance for discovering or recommending skills.
-- `.agents/skills/okhp3-notion-capture-router/`: guidance for routing AI conversations into Notion and reconciling them with GitHub.
-- `.agents/skills/okhp3-skill-cataloger/`: local skill cataloger and generator script.
-- `.agents/skills/skill-creator/`: local skill authoring and evaluation toolkit.
+- `.agents/skills/`: embedded, project-local skill packages, including discovery, Notion routing, skill cataloging, skill authoring, and thread-context extraction guidance.
 - `CLAUDE.md`: Claude-specific entry point that delegates to this file.
 - `.DS_Store`: tracked macOS metadata artifact. Do not modify it as part of ordinary writing work.
 
@@ -111,7 +108,7 @@ git status --short
 pdfinfo linkedin-series-3-years-with-chatgpt.pdf
 mkdir -p tmp/pdfs
 pdftoppm -png linkedin-series-3-years-with-chatgpt.pdf tmp/pdfs/page
-py scripts/check-technology-versions.py
+python3 scripts/check-technology-versions.py
 ```
 
 For DOCX review, use the local Documents skill's `render_docx.py` renderer and inspect the resulting page PNGs. The current DOCX rendered successfully to 28 pages in the local environment, while the committed PDF contains 26 pages. That difference is a known parity risk and should be checked after any content or layout change.
@@ -130,7 +127,7 @@ For image changes, verify that all eight assets remain present, ordered, and 120
 ## Known gaps and risks
 
 - The repository name, filenames, PDF metadata, and visible essay title do not agree.
-- `README.md` does not explain the project or how to work with its artifacts.
+- `README.md` is only a short project and technology overview; it does not define the canonical manuscript, editorial scope, or publication workflow.
 - No canonical editable source is present in the repository.
 - The PDF and DOCX have different rendered page counts.
 - The essay contains `file://` references to source PDFs that are not present here, so those citations cannot be validated locally.
@@ -141,4 +138,4 @@ For image changes, verify that all eight assets remain present, ordered, and 120
 
 Update this guide when the canonical title, source format, artifact set, publication workflow, or validation commands change. Keep confirmed facts, inferences, and unknowns labeled so future agents do not turn repository names or essay claims into unsupported project facts.
 
-Last verified: 2026-07-13.
+Last verified: 2026-07-24.
