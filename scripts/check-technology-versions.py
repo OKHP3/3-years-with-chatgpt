@@ -8,7 +8,7 @@ from urllib.request import Request, urlopen
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "technology-versions.json"
+MANIFEST = ROOT / "docs" / "technology-versions.json"
 
 
 def get_json(url):
@@ -56,7 +56,7 @@ def main():
     if drift:
         print("\nTechnology version drift detected:")
         for name, expected, actual in drift:
-            print(f"- {name}: update technology-versions.json from {expected} to {actual}")
+            print(f"- {name}: update docs/technology-versions.json from {expected} to {actual}")
         return 1
     print("\nNo recorded release drift detected.")
     return 0

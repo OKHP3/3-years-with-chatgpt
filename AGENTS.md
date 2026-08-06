@@ -54,16 +54,16 @@ Out of scope unless explicitly requested:
 ## Repository structure
 
 - `README.md`: short project overview and technology inventory; it is not a manuscript or editorial brief.
-- `linkedin-series-3-years-with-chatgpt.docx`: editable Word document. It has 197 non-empty paragraphs, no tables, no inline images, no tracked changes, and no comments.
-- `linkedin-series-3-years-with-chatgpt.pdf`: 26-page letter-size PDF produced with WeasyPrint 65.1. Its PDF metadata title is `LinkedIn Series: 3 Years with ChatGPT`, which differs from the visible essay title.
-- `3-years-with-chatgpt-part01.png` through `part08.png`: eight RGB/RGBA social-format images, each 1200 x 627 pixels.
-- `technology-versions.json`: audited technology inventory and release baselines.
+- `docs/publication/linkedin-series-3-years-with-chatgpt.docx`: editable Word document. It has 197 non-empty paragraphs, no tables, no inline images, no tracked changes, and no comments.
+- `docs/publication/linkedin-series-3-years-with-chatgpt.pdf`: 26-page letter-size PDF produced with WeasyPrint 65.1. Its PDF metadata title is `LinkedIn Series: 3 Years with ChatGPT`, which differs from the visible essay title.
+- `assets/social-series/3-years-with-chatgpt-part01.png` through `part08.png`: eight RGB/RGBA social-format images, each 1200 x 627 pixels.
+- `docs/technology-versions.json`: audited technology inventory and release baselines.
 - `scripts/check-technology-versions.py`: dependency-free release drift checker.
 - `.github/workflows/technology-version-check.yml`: weekly scheduled release check.
 - `.github/dependabot.yml`: weekly GitHub Actions update configuration.
 - `.agents/skills/`: embedded, project-local skill packages, including discovery, Notion routing, skill cataloging, skill authoring, and thread-context extraction guidance.
 - `CLAUDE.md`: Claude-specific entry point that delegates to this file.
-- `.DS_Store`: tracked macOS metadata artifact. Do not modify it as part of ordinary writing work.
+- `.gitignore`: ignores generated Python caches and macOS metadata; those are not publication artifacts.
 
 No nested repositories, submodules, application source tree, package manifests, test configuration, or deployment configuration were found. The repository includes a maintenance-only GitHub Actions workflow.
 
@@ -105,9 +105,9 @@ For document changes, use these checks as applicable:
 
 ```bash
 git status --short
-pdfinfo linkedin-series-3-years-with-chatgpt.pdf
+pdfinfo docs/publication/linkedin-series-3-years-with-chatgpt.pdf
 mkdir -p tmp/pdfs
-pdftoppm -png linkedin-series-3-years-with-chatgpt.pdf tmp/pdfs/page
+pdftoppm -png docs/publication/linkedin-series-3-years-with-chatgpt.pdf tmp/pdfs/page
 python3 scripts/check-technology-versions.py
 ```
 
@@ -127,15 +127,16 @@ For image changes, verify that all eight assets remain present, ordered, and 120
 ## Known gaps and risks
 
 - The repository name, filenames, PDF metadata, and visible essay title do not agree.
+- Publication outputs and social images are nested under `docs/publication/` and `assets/social-series/` to keep the repository root limited to authority files and required tooling anchors.
 - `README.md` is only a short project and technology overview; it does not define the canonical manuscript, editorial scope, or publication workflow.
 - No canonical editable source is present in the repository.
 - The PDF and DOCX have different rendered page counts.
 - The essay contains `file://` references to source PDFs that are not present here, so those citations cannot be validated locally.
 - The essay includes time-sensitive product and platform claims. Fact-check them before republication.
-- A tracked `.DS_Store` is unrelated to the writing package and may be accidental, but cleanup is outside this guidance update.
+- Generated Python bytecode, raw skill-evaluation workspaces, and a duplicate skill-promotion mirror were removed during the August 2026 repository cleanup; the reusable skill packages remain under `.agents/skills/`.
 
 ## Keeping this file current
 
 Update this guide when the canonical title, source format, artifact set, publication workflow, or validation commands change. Keep confirmed facts, inferences, and unknowns labeled so future agents do not turn repository names or essay claims into unsupported project facts.
 
-Last verified: 2026-07-24.
+Last verified: 2026-08-06.
