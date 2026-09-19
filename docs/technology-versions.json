@@ -1,69 +1,304 @@
 {
-  "auditedOn": "2026-07-20",
+  "schemaVersion": 2,
+  "auditedOn": "2026-09-18",
+  "releasesCheckedOn": "2026-09-18",
+  "auditCommit": "cbb225d9980d49ebc01129120a9b16a368447c6f",
+  "scope": "Publication artifacts, maintenance automation, bundled executable skill helpers. Machine observations are audit snapshots, not repository pins.",
   "technologies": [
     {
       "name": "Git",
       "role": "Version control",
-      "current": "2.55.0.windows.2 (local environment; not pinned by the repository)",
+      "current": "2.55.0 (local Git core)",
       "latestStable": "2.55.0",
+      "check": "git",
       "source": "https://git-scm.com/",
-      "check": "git"
+      "evidence": "git --version",
+      "updatePolicy": "Review workstation upgrade; hosted-runner Git is managed."
+    },
+    {
+      "name": "Git for Windows",
+      "role": "Windows distribution",
+      "current": "2.55.0.windows.5",
+      "latestStable": "2.55.0.windows.5",
+      "check": "github-release:git-for-windows/git",
+      "source": "https://github.com/git-for-windows/git/releases/latest",
+      "evidence": "git --version",
+      "updatePolicy": "Review signed installer; no machine-wide install from CI."
     },
     {
       "name": "Python",
-      "role": "Runtime for bundled helper scripts",
-      "current": "3.9+ required by the bundled skill cataloger; no repository runtime pin",
-      "latestStable": "3.14.6",
+      "role": "Maintenance and skill helpers",
+      "current": "Default 3.14.0rc1; stable installs 3.13.14 and 3.12.10; prior CI selector 3.x",
+      "latestStable": "3.14.7",
+      "check": "python",
       "source": "https://www.python.org/downloads/",
-      "check": "python-feature"
+      "evidence": "25 tracked Python files at audit; only standard-library imports",
+      "updatePolicy": "Update .python-version and test; local interpreter installation remains separate."
+    },
+    {
+      "name": "Node.js LTS",
+      "role": "Bundled JavaScript helpers",
+      "current": "24.11.1 local; no prior repository pin",
+      "latestStable": "24.21.0",
+      "check": "node-lts",
+      "source": "https://nodejs.org/en/download/",
+      "evidence": "17 .mjs, 2 .cjs; node --version",
+      "updatePolicy": "Update .node-version and test; use LTS for routine upgrades."
+    },
+    {
+      "name": "Node.js Current",
+      "role": "Release awareness for the same runtime",
+      "current": "Not selected for routine execution",
+      "latestStable": "26.9.0",
+      "check": "node-current",
+      "source": "https://nodejs.org/en/download/",
+      "evidence": "Node release index distinguishes Current and LTS",
+      "updatePolicy": "Track latest stable Current; adopt new majors when they become LTS and tests pass."
+    },
+    {
+      "name": "npm",
+      "role": "Optional test-command launcher",
+      "current": "11.6.2 local; seven dependency-free package.json files, version 0.1.0",
+      "latestStable": "12.0.2",
+      "check": "npm",
+      "source": "https://registry.npmjs.org/npm/latest",
+      "evidence": "npm --version; seven package manifests",
+      "updatePolicy": "Use npm bundled with selected Node; no npm install is needed. Independent upgrades require engine compatibility review."
+    },
+    {
+      "name": "GitHub CLI",
+      "role": "Workflow issue and pull-request administration",
+      "current": "2.96.0 local; hosted runner version is not pinned",
+      "latestStable": "2.101.0",
+      "check": "github-release:cli/cli",
+      "source": "https://github.com/cli/cli/releases/latest",
+      "evidence": "gh --version; existing workflow uses gh",
+      "updatePolicy": "Runner-managed; review workstation updates."
     },
     {
       "name": "WeasyPrint",
-      "role": "PDF generation tool documented for the committed PDF",
-      "current": "65.1",
-      "latestStable": "69.0",
-      "source": "https://github.com/Kozea/WeasyPrint/releases",
-      "check": "github-release:Kozea/WeasyPrint"
+      "role": "Historical PDF producer",
+      "current": "65.1 recorded in committed PDF",
+      "latestStable": "70.0",
+      "check": "github-release:Kozea/WeasyPrint",
+      "source": "https://github.com/Kozea/WeasyPrint/releases/latest",
+      "evidence": "pdfinfo docs/publication/linkedin-series-3-years-with-chatgpt.pdf",
+      "updatePolicy": "Recover manuscript and generation recipe before migration; render and compare both paired outputs."
     },
     {
-      "name": "GitHub Actions",
-      "role": "Scheduled technology-version check",
-      "current": "Not previously present; workflow uses actions/checkout@v6 and actions/setup-python@v6",
-      "latestStable": "Tracked by Dependabot GitHub Actions updates",
+      "name": "actions/checkout",
+      "role": "CI checkout",
+      "current": "v7 major selector before audit; now SHA pinned, v7.0.1",
+      "latestStable": "7.0.1",
+      "check": "github-release:actions/checkout",
+      "source": "https://github.com/actions/checkout/releases/latest",
+      "evidence": ".github/workflows/*.yml",
+      "updatePolicy": "Dependabot pull requests; stable-release checker tracks reference separately."
+    },
+    {
+      "name": "actions/setup-python",
+      "role": "CI Python installation",
+      "current": "v7 major selector before audit; now SHA pinned, v7.0.0",
+      "latestStable": "7.0.0",
+      "check": "github-release:actions/setup-python",
+      "source": "https://github.com/actions/setup-python/releases/latest",
+      "evidence": ".github/workflows/*.yml",
+      "updatePolicy": "Dependabot pull requests."
+    },
+    {
+      "name": "actions/setup-node",
+      "role": "CI Node installation added by this change",
+      "current": "SHA pinned, v7.0.0",
+      "latestStable": "7.0.0",
+      "check": "github-release:actions/setup-node",
+      "source": "https://github.com/actions/setup-node/releases/latest",
+      "evidence": ".github/workflows/*.yml",
+      "updatePolicy": "Dependabot pull requests."
+    },
+    {
+      "name": "actions/upload-artifact",
+      "role": "Downloadable report and update patch added by this change",
+      "current": "SHA pinned, v7.0.1",
+      "latestStable": "7.0.1",
+      "check": "github-release:actions/upload-artifact",
+      "source": "https://github.com/actions/upload-artifact/releases/latest",
+      "evidence": ".github/workflows/technology-version-check.yml",
+      "updatePolicy": "Dependabot pull requests."
+    },
+    {
+      "name": "peter-evans/create-pull-request",
+      "role": "Update proposal automation added by this change",
+      "current": "SHA pinned, v8.1.1",
+      "latestStable": "8.1.1",
+      "check": "github-release:peter-evans/create-pull-request",
+      "source": "https://github.com/peter-evans/create-pull-request/releases/latest",
+      "evidence": ".github/workflows/technology-version-check.yml",
+      "updatePolicy": "Dependabot pull requests. Requires repository permission for Actions to create PRs."
+    },
+    {
+      "name": "JavaScript / ECMAScript",
+      "role": "Bundled helper language",
+      "current": "ES modules and CommonJS; no language target pin",
+      "latestStable": "ECMAScript 2026, ECMA-262 edition 17",
+      "check": "standard",
+      "source": "https://ecma-international.org/publications-and-standards/standards/ecma-262/",
+      "evidence": ".agents/skills/**/*.mjs and *.cjs",
+      "updatePolicy": "Language compatibility follows tested Node runtime; no language compiler dependency."
+    },
+    {
+      "name": "GitHub Actions / Dependabot",
+      "role": "Hosted automation",
+      "current": "One maintenance workflow and weekly github-actions updater before audit",
+      "latestStable": "Vendor-managed service; no installable version",
+      "check": "managed",
       "source": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/auto-update-actions",
-      "check": "dependabot"
+      "evidence": ".github/workflows/ and .github/dependabot.yml",
+      "updatePolicy": "Service updates managed by GitHub; dependency references via Dependabot."
     },
     {
-      "name": "DOCX/OOXML",
-      "role": "Editable publication artifact format",
-      "current": "Version not exposed by the artifact metadata",
-      "latestStable": "Not applicable to this repository's dependency tracking",
-      "source": "https://www.ecma-international.org/publications-and-standards/standards/ecma-376/",
-      "check": "format"
-    },
-    {
-      "name": "PDF",
-      "role": "Publication artifact format",
-      "current": "Version not exposed by the repository metadata",
-      "latestStable": "Not applicable to this repository's dependency tracking",
-      "source": "https://www.iso.org/standard/75839.html",
-      "check": "format"
-    },
-    {
-      "name": "PNG",
-      "role": "Eight social image assets",
-      "current": "RGB/RGBA, 1200 x 627 pixels; file format version not exposed",
-      "latestStable": "Not applicable to this repository's dependency tracking",
-      "source": "https://www.w3.org/TR/png/",
-      "check": "format"
+      "name": "Hosted runner OS and Bash",
+      "role": "Workflow execution environment",
+      "current": "ubuntu-latest prior workflow; new CI uses ubuntu-latest and windows-latest; exact image and shell logged per run",
+      "latestStable": "GitHub-managed image; Bash stable series 5.3",
+      "check": "managed",
+      "source": "https://github.com/actions/runner-images",
+      "evidence": "Existing workflow run blocks; new workflow environment log",
+      "updatePolicy": "Log ImageOS/ImageVersion, bash, Git and gh versions. Review runner transitions; do not equate distribution package versions with upstream."
     },
     {
       "name": "Markdown",
-      "role": "README and project guidance",
-      "current": "No parser or version is pinned",
-      "latestStable": "Not applicable to this repository's dependency tracking",
-      "source": "https://spec.commonmark.org/current/",
-      "check": "format"
+      "role": "Documentation and skill instructions",
+      "current": "No parser or formal conformance version pinned",
+      "latestStable": "CommonMark 0.31.2; GFM 0.29-gfm",
+      "check": "standard",
+      "source": "https://spec.commonmark.org/0.31.2/",
+      "evidence": "212 tracked .md files before this change; https://github.github.com/gfm/",
+      "updatePolicy": "Quarterly standards review; preserve readable source."
+    },
+    {
+      "name": "YAML",
+      "role": "Workflows and skill fixtures",
+      "current": "No dialect declaration; custom minimal parser in a bundled skill",
+      "latestStable": "1.2.2",
+      "check": "standard",
+      "source": "https://yaml.org/spec/1.2.2/",
+      "evidence": ".github/*.yml and .agents/**/*.yaml",
+      "updatePolicy": "Quarterly review; custom subset and Actions semantics are not a full YAML conformance claim."
+    },
+    {
+      "name": "JSON",
+      "role": "Inventory, fixtures and package metadata",
+      "current": "Native Python/Node parsers; no independent dependency version",
+      "latestStable": "RFC 8259",
+      "check": "standard",
+      "source": "https://www.rfc-editor.org/rfc/rfc8259",
+      "evidence": "Tracked .json files",
+      "updatePolicy": "Quarterly standards review; parsed in maintenance validation."
+    },
+    {
+      "name": "JSON Schema",
+      "role": "Catalog metadata schema",
+      "current": "Draft-07 declaration",
+      "latestStable": "2020-12",
+      "check": "standard",
+      "source": "https://json-schema.org/specification",
+      "evidence": ".agents/skills/okhp3-skill-cataloger/assets/catalog-meta-schema.json",
+      "updatePolicy": "Manual compatibility review before changing schema dialect; no third-party validator installed by this repo."
+    },
+    {
+      "name": "DOCX / OOXML",
+      "role": "Editable publication format",
+      "current": "2006 WordprocessingML namespace; exact ECMA edition not established",
+      "latestStable": "ECMA-376 edition 5, parts dated 2015/2016/2021",
+      "check": "standard",
+      "source": "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+      "evidence": "word/document.xml inside publication DOCX",
+      "updatePolicy": "Manual paired-document review; metadata does not prove installed Word version."
+    },
+    {
+      "name": "PDF",
+      "role": "Publication format",
+      "current": "1.7; 26 pages",
+      "latestStable": "2.0, ISO 32000-2:2020",
+      "check": "standard",
+      "source": "https://www.iso.org/standard/75839.html",
+      "evidence": "PDF header and pdfinfo",
+      "updatePolicy": "No automatic format conversion. Existing valid PDF 1.7 is not a software package requiring an upgrade."
+    },
+    {
+      "name": "PNG",
+      "role": "Social assets",
+      "current": "Eight 1200 x 627, 8-bit RGB/RGBA; specification edition not encoded",
+      "latestStable": "W3C third edition, 2025",
+      "check": "standard",
+      "source": "https://www.w3.org/TR/png/",
+      "evidence": "IHDR bytes of assets/social-series/part01 through part08",
+      "updatePolicy": "Preserve pixels, filenames and ordering; manual format review."
+    },
+    {
+      "name": "XML",
+      "role": "DOCX document markup",
+      "current": "1.0 declaration",
+      "latestStable": "XML 1.0 fifth edition (1.1 is a separate branch)",
+      "check": "standard",
+      "source": "https://www.w3.org/TR/xml/",
+      "evidence": "OOXML package XML declarations",
+      "updatePolicy": "Keep compatibility with OOXML; no independent parser package."
+    },
+    {
+      "name": "ZIP",
+      "role": "DOCX package container",
+      "current": "ZIP extraction version 2.0 / deflate (package metadata)",
+      "latestStable": "APPNOTE 6.3.10",
+      "check": "standard",
+      "source": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+      "evidence": "Python zipfile inspection of publication DOCX",
+      "updatePolicy": "No automatic archive-format migration."
+    },
+    {
+      "name": "Document authoring metadata",
+      "role": "Provenance only",
+      "current": "DOCX: Microsoft Word 12.0.0 / AppVersion 12.0000; PDF Creator: ChatGPT",
+      "latestStable": "Not an installed-software version claim",
+      "check": "provenance",
+      "source": "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+      "evidence": "docProps/app.xml and pdfinfo",
+      "updatePolicy": "Authoring applications and original build host remain unknown."
     }
+  ],
+  "excluded": [
+    {
+      "names": [
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "React",
+        "Next.js"
+      ],
+      "reason": "No application source, build configuration or installed dependency declaration. Mentions in skill guidance are not deployments."
+    },
+    {
+      "names": [
+        "Mermaid"
+      ],
+      "reason": "A fenced example in an extraction test fixture; no renderer, CLI or package pin."
+    },
+    {
+      "names": [
+        "Replit",
+        "Notion",
+        "ChatGPT desktop",
+        "VS Code",
+        "Chrome",
+        "Edge",
+        "Windows Explorer"
+      ],
+      "reason": "User tools or services are not declared project runtime dependencies. Replit connector reauthentication prevented host inspection."
+    }
+  ],
+  "unknowns": [
+    "Original manuscript and PDF-generation recipe are missing.",
+    "Historical transitive WeasyPrint dependencies and authoring-app versions cannot be reconstructed from the PDF.",
+    "Installed versions on Replit or other computers are unverified."
   ]
 }

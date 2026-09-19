@@ -7,36 +7,99 @@ on:
 
 permissions:
   contents: read
-  issues: write
+
+concurrency:
+  group: technology-version-refresh
+  cancel-in-progress: false
 
 jobs:
-  check:
+  refresh:
+    # Scheduled updates always derive from the default branch.
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v7
-
-      - name: Set up Python
-        uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          python-version: "3.x"
-
-      - name: Check stable technology releases
-        id: versions
-        continue-on-error: true
-        run: python scripts/check-technology-versions.py | tee technology-version-report.txt
-
-      - name: Open or update tracking issue when drift is found
-        if: steps.versions.outcome == 'failure'
+          python-version-file: .python-version
+      - name: Record hosted tools
+        shell: bash
+        run: |
+          {
+            printf 'ImageOS=%s ImageVersion=%s\n' "$ImageOS" "$ImageVersion"
+            bash --version | head -n 1
+            git --version
+            gh --version
+            python --version
+          } | tee "$RUNNER_TEMP/technology-environment.txt"
+      - name: Check releases and prepare updates
         env:
           GH_TOKEN: ${{ github.token }}
+        run: python scripts/check-technology-versions.py --update --report "${{ runner.temp }}/technology-version-report.md"
+      - name: Capture proposed patch
+        id: changes
+        shell: bash
         run: |
-          title="Technology version update review"
-          body="$(cat technology-version-report.txt)"
-          existing=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number')
-          if [ -n "$existing" ]; then
-            gh issue comment "$existing" --body "$body"
+          git diff --binary -- docs/technology-versions.json .python-version .node-version > "$RUNNER_TEMP/technology-update.patch"
+          if git diff --quiet -- docs/technology-versions.json .python-version .node-version; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            gh issue create --title "$title" --body "$body" --label "maintenance" || \
-              gh issue create --title "$title" --body "$body"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Install candidate Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version-file: .python-version
+      - name: Install candidate Node LTS
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Test candidate runtimes before proposing changes
+        run: |
+          python --version
+          node --version
+          python -X utf8 scripts/validate-maintenance.py
+      - name: Create or refresh the update pull request
+        id: proposal
+        if: steps.changes.outputs.changed == 'true'
+        continue-on-error: true
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        with:
+          branch: codex/automated-technology-updates
+          title: "chore: update stable technology references and runtime pins"
+          commit-message: "chore: refresh technology releases and tested runtime pins"
+          body-path: ${{ runner.temp }}/technology-version-report.md
+          add-paths: |
+            docs/technology-versions.json
+            .python-version
+            .node-version
+          delete-branch: false
+      - name: Save report and patch even when a check or PR fails
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: technology-update-review
+          path: |
+            ${{ runner.temp }}/technology-version-report.md
+            ${{ runner.temp }}/technology-update.patch
+            ${{ runner.temp }}/technology-environment.txt
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish report in run summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/technology-version-report.md" ]; then
+            cat "$RUNNER_TEMP/technology-version-report.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Explain blocked PR creation
+        if: steps.proposal.outcome == 'failure'
+        shell: bash
+        run: |
+          echo "::error::Update PR creation failed. Inspect the action error and the saved patch. If repository policy blocked creation, an owner must enable Settings > Actions > General > Allow GitHub Actions to create and approve pull requests. This workflow never approves or merges PRs."
+          exit 1

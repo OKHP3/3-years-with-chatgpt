@@ -1,65 +1,166 @@
 #!/usr/bin/env python3
-"""Check tracked technology facts against current stable release pages."""
+"""Check stable releases and optionally prepare runtime-pin updates.
 
+Exit codes: 0 = current or prepared, 1 = update available, 2 = incomplete.
+Incomplete checks never write updates. Installed tools and artifacts are untouched.
+"""
+import argparse
+import copy
+import gzip
 import json
+import os
+import re
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
-
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "docs" / "technology-versions.json"
+PIN_FILES = {"python": ".python-version", "node-lts": ".node-version"}
+
+
+def version_key(value):
+    """Accept stable numeric releases and Git for Windows revision suffixes."""
+    match = re.fullmatch(r"v?(\d+(?:\.\d+)*)(?:\.windows\.(\d+))?", value)
+    if not match:
+        raise ValueError(f"Not a stable release version: {value!r}")
+    parts = tuple(map(int, match[1].split(".")))
+    return parts + ((int(match[2]),) if match[2] else ())
+
+
+def get_text(url):
+    headers = {"User-Agent": "3-years-with-chatgpt-technology-audit", "Accept-Encoding": "gzip"}
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if token and urlparse(url).hostname == "api.github.com":
+        headers["Authorization"] = f"Bearer {token}"
+    with urlopen(Request(url, headers=headers), timeout=30) as response:
+        body = response.read()
+        if response.headers.get("Content-Encoding") == "gzip" or body[:2] == b"\x1f\x8b":
+            body = gzip.decompress(body)
+    return body.decode("utf-8")
 
 
 def get_json(url):
-    request = Request(url, headers={"User-Agent": "3-years-with-chatgpt-version-check"})
-    with urlopen(request, timeout=20) as response:
-        return json.load(response)
+    return json.loads(get_text(url))
 
 
 def latest_for(check):
     if check.startswith("github-release:"):
         repository = check.split(":", 1)[1]
         release = get_json(f"https://api.github.com/repos/{repository}/releases/latest")
-        return release["tag_name"].lstrip("v")
-    if check == "python-feature":
-        releases = get_json("https://peps.python.org/api/python-releases.json")["metadata"]
-        stable = [
-            version for version, metadata in releases.items()
-            if metadata.get("status") in {"bugfix", "security"}
-        ]
-        if not stable:
-            raise RuntimeError("Could not find a stable Python feature release")
-        return max(stable, key=lambda version: tuple(int(part) for part in version.split(".")))
-    if check in {"git", "dependabot", "format"}:
+        if release.get("draft") or release.get("prerelease"):
+            raise ValueError(f"Unstable release returned for {repository}")
+        value = release["tag_name"].removeprefix("v")
+    elif check == "python":
+        # Full labels exclude alpha, beta and RC releases; compare numerically.
+        page = get_text("https://www.python.org/downloads/")
+        versions = re.findall(r">\s*Python (\d+\.\d+\.\d+)\s*<", page)
+        value = max(versions, key=version_key)
+    elif check in {"node-lts", "node-current"}:
+        releases = get_json("https://nodejs.org/dist/index.json")
+        versions = [r["version"].removeprefix("v") for r in releases
+                    if re.fullmatch(r"v\d+\.\d+\.\d+", r["version"])
+                    and (check == "node-current" or r.get("lts"))]
+        value = max(versions, key=version_key)
+    elif check == "git":
+        page = get_text("https://git-scm.com/")
+        match = re.search(r"Latest source release.*?(\d+\.\d+\.\d+)", page, re.S | re.I)
+        if not match:
+            raise ValueError("Git's official release marker was not found")
+        value = match[1]
+    elif check == "npm":
+        value = get_json("https://registry.npmjs.org/npm/latest")["version"]
+    elif check in {"manual", "managed", "standard", "provenance"}:
         return None
-    raise RuntimeError(f"Unknown check type: {check}")
+    else:
+        raise ValueError(f"Unknown check type: {check}")
+    version_key(value)
+    return value
 
 
-def main():
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    drift = []
-    checked = []
-    for technology in manifest["technologies"]:
-        expected = technology["latestStable"]
-        actual = latest_for(technology["check"])
-        if actual is None:
-            continue
-        checked.append((technology["name"], expected, actual))
-        comparable_expected = expected.rsplit(".", 1)[0] if technology["check"] == "python-feature" else expected
-        if comparable_expected != actual:
-            drift.append((technology["name"], expected, actual))
+def audit(manifest, root, resolver=latest_for):
+    rows, errors, cache = [], [], {}
+    for item in manifest["technologies"]:
+        check = item["check"]
+        try:
+            if check not in cache:
+                cache[check] = resolver(check)
+            latest = cache[check]
+            if latest is None:
+                continue
+            previous = item["latestStable"]
+            if version_key(latest) < version_key(previous):
+                raise ValueError(f"Source regressed from {previous} to {latest}; refusing downgrade")
+            pin_file = PIN_FILES.get(check)
+            pin = (root / pin_file).read_text(encoding="utf-8").strip() if pin_file else None
+            if pin is not None and version_key(latest) < version_key(pin):
+                raise ValueError(f"Source {latest} is older than repository pin {pin}")
+            rows.append({"name": item["name"], "check": check, "previous": previous,
+                         "latest": latest, "pin": pin, "pinFile": pin_file,
+                         "changed": latest != previous or (pin is not None and pin != latest)})
+        except Exception as error:
+            errors.append(f"{item['name']}: {error}")
+    return rows, errors
 
-    print(f"Version checks completed for {len(checked)} technologies.")
-    for name, expected, actual in checked:
-        print(f"- {name}: recorded {expected}, latest stable {actual}")
-    if drift:
-        print("\nTechnology version drift detected:")
-        for name, expected, actual in drift:
-            print(f"- {name}: update docs/technology-versions.json from {expected} to {actual}")
-        return 1
-    print("\nNo recorded release drift detected.")
-    return 0
+
+def render_report(rows, errors):
+    lines = ["# Technology release check", "",
+             "Machine versions and historical artifact producers remain audit evidence.",
+             "A refreshed release reference is not an installed-tool upgrade.", "",
+             "| Technology | Recorded stable | Latest stable | Repository pin | Result |",
+             "| --- | --- | --- | --- | --- |"]
+    for row in rows:
+        lines.append(f"| {row['name']} | {row['previous']} | {row['latest']} | "
+                     f"{row['pin'] or 'not pinned'} | {'update available' if row['changed'] else 'current'} |")
+    if errors:
+        lines += ["", "## Incomplete checks", ""] + [f"- {error}" for error in errors]
+        lines += ["", "No update files were written. Retry after correcting source access or data."]
+    lines += ["", "Python and Node LTS pins are candidates and must pass helper tests before merging.",
+              "Dependabot updates Action references. Git, npm, CLI and WeasyPrint require the",
+              "review steps in docs/technology-audit.md. Standards are reviewed quarterly.", ""]
+    return "\n".join(lines)
+
+
+def prepare_updates(manifest, rows, root, manifest_path):
+    if not any(row["changed"] for row in rows):
+        return False
+    updated = copy.deepcopy(manifest)
+    by_check = {row["check"]: row for row in rows}
+    for item in updated["technologies"]:
+        if item["check"] in by_check:
+            item["latestStable"] = by_check[item["check"]]["latest"]
+    updated["releasesCheckedOn"] = datetime.now(timezone.utc).date().isoformat()
+    payloads = {manifest_path: json.dumps(updated, indent=2, ensure_ascii=False) + "\n"}
+    for row in rows:
+        if row["pinFile"]:
+            payloads[root / row["pinFile"]] = row["latest"] + "\n"
+    # All sources and pins have been validated before the first write.
+    for path, content in payloads.items():
+        if path.read_text(encoding="utf-8") != content:
+            path.write_text(content, encoding="utf-8", newline="\n")
+    return True
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--update", action="store_true", help="Prepare manifest and runtime-pin changes")
+    parser.add_argument("--report", type=Path, help="Write a Markdown check report")
+    parser.add_argument("--root", type=Path, default=ROOT, help=argparse.SUPPRESS)
+    args = parser.parse_args(argv)
+    manifest_path = args.root / "docs" / "technology-versions.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    rows, errors = audit(manifest, args.root)
+    report = render_report(rows, errors)
+    print(report)
+    if args.report:
+        args.report.write_text(report, encoding="utf-8", newline="\n")
+    if errors:
+        return 2
+    if args.update:
+        prepare_updates(manifest, rows, args.root, manifest_path)
+        return 0
+    return 1 if any(row["changed"] for row in rows) else 0
 
 
 if __name__ == "__main__":

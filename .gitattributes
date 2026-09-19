@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Preserve the frozen Foundry package's recorded byte hashes on every runner.
+.agents/skills/okhp3-skill-foundry/** text eol=lf
