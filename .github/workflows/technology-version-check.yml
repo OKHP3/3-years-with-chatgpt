@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 9 * * 1"
   workflow_dispatch:
+    inputs:
+      propose_updates:
+        description: Create an update PR (default branch only)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -14,8 +19,7 @@ concurrency:
 
 jobs:
   refresh:
-    # Scheduled updates always derive from the default branch.
-    if: github.ref_name == github.event.repository.default_branch
+    # Manual branch runs validate and save patches; only main may propose PRs.
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -66,7 +70,7 @@ jobs:
           python -X utf8 scripts/validate-maintenance.py
       - name: Create or refresh the update pull request
         id: proposal
-        if: steps.changes.outputs.changed == 'true'
+        if: steps.changes.outputs.changed == 'true' && github.ref_name == github.event.repository.default_branch && (github.event_name == 'schedule' || inputs.propose_updates)
         continue-on-error: true
         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
         with:

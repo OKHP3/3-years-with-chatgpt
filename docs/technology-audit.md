@@ -76,7 +76,7 @@ All version links in the inventory point to first-party specifications, release 
 
 ## Implemented update path
 
-1. **Every Monday at 09:17 UTC**, or on manual dispatch on the default branch, the release workflow queries 13 official feeds/checks. Python patch changes are included. Preview releases, malformed responses and apparent source downgrades fail visibly. A network failure cannot produce a partial update.
+1. **Every Monday at 09:17 UTC**, or on manual dispatch, the release workflow queries 13 official feeds/checks. Manual runs default to report/patch mode on any branch; enable `propose_updates` on the default branch to create a PR. Python patch changes are included. Preview releases, malformed responses and apparent source downgrades fail visibly. A network failure cannot produce a partial update.
 2. It prepares changes only to `docs/technology-versions.json`, `.python-version` and `.node-version`. A release-reference update is explicitly different from an installed-tool update. The original audit observations remain intact.
 3. It installs candidate Python and Node LTS runtimes and runs the maintenance and bundled-helper checks. A test failure blocks PR creation.
 4. It creates or refreshes **one** `codex/automated-technology-updates` pull request. There is no automatic approval or merge. Major Node changes follow the LTS channel; Python stable feature releases become test candidates automatically. Review breaking changes before merging.
@@ -90,7 +90,7 @@ The existing weekly workflow is active on GitHub. This revised workflow and its 
 
 At audit, the repository returned `default_workflow_permissions=read` and `can_approve_pull_request_reviews=false`. The proposed write job requests only contents and pull-request write permissions. An owner must enable **Settings > Actions > General > Allow GitHub Actions to create and approve pull requests** for the proposal action to work. This setting is not changed by the audit; the workflow itself never approves or merges anything. If the policy remains disabled, use the downloadable patch and create a normal reviewed PR. No PAT or new secret is required.
 
-Scheduled Actions can be delayed and, for inactive public repositories, disabled by GitHub. Check the workflow status if expected weekly runs stop. This is a recurring maintenance mechanism, not a guarantee of immediate or unattended adoption.
+[Scheduled Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) can be delayed and, for inactive public repositories, disabled by GitHub. Check the workflow status if expected weekly runs stop. This is a recurring maintenance mechanism, not a guarantee of immediate or unattended adoption.
 
 ### Explicit manual lanes
 
