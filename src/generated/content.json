@@ -1,0 +1,52 @@
+{
+  "chapters": [
+    {
+      "number": "01",
+      "title": "The spark",
+      "summary": "A public release that changed the rhythm of work.",
+      "image": "/assets/social-series/3-years-with-chatgpt-part01.png"
+    },
+    {
+      "number": "02",
+      "title": "Under the hood",
+      "summary": "Transformers, prediction, and the shape of language.",
+      "image": "/assets/social-series/3-years-with-chatgpt-part02.png"
+    },
+    {
+      "number": "03",
+      "title": "The model race",
+      "summary": "From proof of concept to a new computing layer.",
+      "image": "/assets/social-series/3-years-with-chatgpt-part03.png"
+    },
+    {
+      "number": "04",
+      "title": "Why it matters",
+      "summary": "Capability moved from novelty into everyday practice.",
+      "image": "/assets/social-series/3-years-with-chatgpt-part04.png"
+    },
+    {
+      "number": "05",
+      "title": "The field expands",
+      "summary": "GPTs, Gemini Gems, and Copilot take different paths.",
+      "image": "/assets/social-series/3-years-with-chatgpt-part05.png"
+    },
+    {
+      "number": "06",
+      "title": "Tools with purpose",
+      "summary": "Custom AI becomes specific, useful, and personal.",
+      "image": "/assets/social-series/3-years-with-chatgpt-part06.png"
+    },
+    {
+      "number": "07",
+      "title": "The reality check",
+      "summary": "Hallucination, bias, governance, and human judgment.",
+      "image": "/assets/social-series/3-years-with-chatgpt-part07.png"
+    },
+    {
+      "number": "08",
+      "title": "What comes next",
+      "summary": "The future unfolds one prompt, and one choice, at a time.",
+      "image": "/assets/social-series/3-years-with-chatgpt-part08.png"
+    }
+  ]
+}
