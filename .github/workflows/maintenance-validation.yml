@@ -35,5 +35,12 @@ jobs:
           git --version
       - name: Validate maintenance and bundled helpers
         run: python -X utf8 scripts/validate-maintenance.py
+      - name: Install web edition dependencies
+        run: npm ci
+      - name: Validate and build web edition
+        run: |
+          npm run check
+          npm run build
+          npm run check:publication
       - name: Check whitespace
         run: git diff --check

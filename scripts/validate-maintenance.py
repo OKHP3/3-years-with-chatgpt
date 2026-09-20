@@ -1,13 +1,30 @@
 #!/usr/bin/env python3
 """Run maintenance and bundled-helper tests without installing dependencies."""
 import ast
+from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
 import subprocess
+import shutil
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+@contextmanager
+def staged_foundry_test(path):
+    """Preserve frozen donor bytes while avoiding its ancestor-name filter."""
+    if path.name != "validate-foundry-evidence.test.cjs":
+        yield path
+        return
+    with tempfile.TemporaryDirectory(prefix="foundry-maintenance-") as temporary:
+        destination = Path(temporary) / "okhp3-skill-foundry"
+        if "workspace" in destination.parts:
+            raise RuntimeError("Set TEMP/TMP to a directory outside a workspace ancestor for the frozen Foundry tests")
+        shutil.copytree(path.parent.parent, destination)
+        yield destination / "tests" / path.name
 
 
 def main():
@@ -32,7 +49,9 @@ def main():
             # does not exist here. Keep its signed-off hash evidence unchanged.
             command = ["node", "--test", "--test-skip-pattern=accepts the synchronized project-local Foundry mirror", str(path)]
             print("SKIP Foundry optional promotion-mirror test: mirror is absent; seven package integrity tests still run.")
-        result = subprocess.run(command, cwd=path.parent.parent, env=env, capture_output=True, text=True, encoding="utf-8")
+        with staged_foundry_test(path) as executable:
+            command[-1] = str(executable)
+            result = subprocess.run(command, cwd=executable.parent.parent, env=env, capture_output=True, text=True, encoding="utf-8")
         print(f"{'PASS' if result.returncode == 0 else 'FAIL'} {path.relative_to(ROOT)}", flush=True)
         if result.returncode:
             failures.append(str(path.relative_to(ROOT)))

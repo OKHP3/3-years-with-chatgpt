@@ -5,7 +5,7 @@ Baseline: `cbb225d9980d49ebc01129120a9b16a368447c6f`, matched local HEAD and Git
 
 ## Decision and scope
 
-Identify the technologies this repository actually executes or stores, verify current stable releases, and keep supported tooling current through tested updates. This is a publication archive with executable maintenance and bundled skill helpers. There is no website or application runtime.
+Identify the technologies this repository actually executes or stores, verify current stable releases, and keep supported tooling current through tested updates. The September 18 baseline was a publication archive with executable maintenance and bundled skill helpers. Main subsequently added a Vite/React web edition; the September 20 reconciliation below extends that baseline.
 
 The initial checkout was clean. The tracked-file audit included hidden directories, code imports, all seven package manifests, workflows, the DOCX ZIP/XML metadata, the PDF header and producer metadata, and all eight PNG headers. Before this change there were 25 Python files, 17 ECMAScript modules, two CommonJS files, 212 Markdown files, 95 JSON files, 38 YAML files, three templates, one text file, three extensionless files, and ten publication/image artifacts. All Python imports were standard-library imports; JavaScript helpers use Node built-ins and relative modules. The seven private npm packages are version 0.1.0 and declare no external dependencies or lockfiles.
 
@@ -48,7 +48,7 @@ The new repository pins are Python **3.14.7** and Node LTS **24.21.0**. These se
 
 ### Technologies named in the request that are not runtime dependencies
 
-- TypeScript, Vite, Tailwind CSS, React and Next.js: guidance and examples only. No application source, build setup, dependency declaration or installed version exists here.
+- At the September 18 baseline, TypeScript, Vite, Tailwind CSS, React, and Next.js appeared only in guidance. The September 20 main now declares TypeScript, Vite, Tailwind CSS, and React in the root application; Next.js remains absent.
 - Mermaid: a fenced example in a thread-extraction test fixture. No Mermaid renderer, CLI or version pin is present.
 - Replit, Notion, ChatGPT, VS Code, browsers and Explorer: tools or external services, not declared solution dependencies. Selecting them in a task does not make them part of this repository's runtime.
 - Microsoft Word 12.0.0 in DOCX metadata is historical producer text, not evidence that Word 2007 is installed. PDF metadata names ChatGPT as Creator, not a model version.
@@ -126,7 +126,7 @@ The online checker accepts `GH_TOKEN` or `GITHUB_TOKEN` for authenticated GitHub
 
 | Claim | Tier | Evidence | Consequence if false | Next check |
 | --- | --- | --- | --- | --- |
-| This repository has no web application stack | Confirmed | Tracked source, manifests and configuration audit | Wrong upgrade scope | Re-audit when application files are introduced |
+| The September 18 baseline had no web application stack | Historical | Baseline commit above; superseded by September 20 application inventory | Wrong upgrade scope | Check root manifests and application build |
 | Python and Node are real helper runtimes | Confirmed | Executable scripts, imports and package test commands | Missing maintenance coverage | Run pinned-runtime CI |
 | Latest release values are current at retrieval | Confirmed snapshot | Official sources above and live resolver output | Wrong candidate version | Weekly resolver and no-downgrade checks |
 | Original publication is reproducible | Unknown | No manuscript/build recipe/lockfile found | Changed or irreproducible content | Recover source before regeneration |
@@ -134,3 +134,9 @@ The online checker accepts `GH_TOKEN` or `GITHUB_TOKEN` for authenticated GitHub
 | CI pins provide a sustainable update path | Proposal implemented, activation pending merge | Workflow, tests and bounded file updates | Stale runtimes or blocked proposals | Merge reviewed change, enable PR creation or use patches, then manually run the workflow |
 
 Next action: review and merge the tested maintenance change, then run **Technology version check** on the default branch and verify its report and PR-creation policy.
+
+## September 20 main reconciliation
+
+Main added a static Vite/React web edition after the original audit. The root `package.json` and `package-lock.json` now establish application dependencies; their declared and locked versions are recorded in `applicationDependencies` in the JSON inventory. These are installed-source observations, not new upstream freshness claims. Dependabot monitors the root npm dependencies. The Windows/Linux validation workflow now installs the lockfile, checks TypeScript, builds the web edition, and validates publication output as well as the existing maintenance checks. The DOCX, PDF, and eight social images remain unchanged.
+
+The frozen Foundry test package is staged byte-for-byte outside a directory named `workspace` before execution. This prevents its historical fixture exclusion from accidentally excluding the entire package when the checkout itself is under `/workspace`; the existing optional external-mirror exception remains explicit.

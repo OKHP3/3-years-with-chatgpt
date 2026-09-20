@@ -3,7 +3,7 @@
   "auditedOn": "2026-09-18",
   "releasesCheckedOn": "2026-09-18",
   "auditCommit": "cbb225d9980d49ebc01129120a9b16a368447c6f",
-  "scope": "Publication artifacts, maintenance automation, bundled executable skill helpers. Machine observations are audit snapshots, not repository pins.",
+  "scope": "Publication artifacts, maintenance automation, bundled executable skill helpers. Machine observations are audit snapshots, not repository pins. September 20 reconciliation includes the static web edition; application versions are repository observations, not fresh release checks.",
   "technologies": [
     {
       "name": "Git",
@@ -300,5 +300,59 @@
     "Original manuscript and PDF-generation recipe are missing.",
     "Historical transitive WeasyPrint dependencies and authoring-app versions cannot be reconstructed from the PDF.",
     "Installed versions on Replit or other computers are unverified."
-  ]
+  ],
+  "applicationDependencies": {
+    "observedOn": "2026-09-20",
+    "sourceCommit": "6967e7a6c5d0618cd9acb20b56117690beac0951",
+    "evidence": [
+      "package.json",
+      "package-lock.json"
+    ],
+    "packages": {
+      "@tailwindcss/vite": {
+        "declared": "^4.3.3",
+        "locked": "4.3.3"
+      },
+      "@types/node": {
+        "declared": "^26.6.2",
+        "locked": "26.6.2"
+      },
+      "@types/react": {
+        "declared": "^19.3.0",
+        "locked": "19.3.0"
+      },
+      "@types/react-dom": {
+        "declared": "^19.3.0",
+        "locked": "19.3.0"
+      },
+      "@vitejs/plugin-react": {
+        "declared": "^6.1.1",
+        "locked": "6.1.1"
+      },
+      "lucide-react": {
+        "declared": "^1.47.0",
+        "locked": "1.47.0"
+      },
+      "react": {
+        "declared": "^19.3.0",
+        "locked": "19.3.0"
+      },
+      "react-dom": {
+        "declared": "^19.3.0",
+        "locked": "19.3.0"
+      },
+      "tailwindcss": {
+        "declared": "^4.3.3",
+        "locked": "4.3.3"
+      },
+      "typescript": {
+        "declared": "^7.0.2",
+        "locked": "7.0.2"
+      },
+      "vite": {
+        "declared": "^8.3.0",
+        "locked": "8.3.0"
+      }
+    }
+  }
 }
