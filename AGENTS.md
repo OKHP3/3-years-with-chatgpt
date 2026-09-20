@@ -69,7 +69,7 @@ Out of scope unless explicitly requested:
 - `CLAUDE.md`: Claude-specific entry point that delegates to this file.
 - `.gitignore`: ignores generated Python caches and macOS metadata; those are not publication artifacts.
 
-The root `package.json`, lockfile, `src/`, Vite configuration, and Pages workflow define the web edition. No nested repositories or submodules were found. Seven bundled skills have private `package.json` files with Node test commands and no third-party dependencies. Other skills also contain Python and CommonJS helpers and tests. These are supporting capabilities, not a web application.
+The root `package.json`, lockfile, `src/`, Vite configuration, define the web edition. The production base path targets `/3-years-with-chatgpt/`; no Pages deployment workflow is configured. No nested repositories or submodules were found. Seven bundled skills have private `package.json` files with Node test commands and no third-party dependencies. Other skills also contain Python and CommonJS helpers and tests. These are supporting capabilities, not a web application.
 
 ## Technology and workflow
 
@@ -81,7 +81,7 @@ The observable publication flow is inferred to be:
 2. A DOCX and PDF are produced as publication artifacts.
 3. Eight numbered PNGs are maintained as companion or promotional assets.
 
-The essay describes external web sites, custom GPTs, and Ko-fi; those mentions do not establish implemented integrations. The local Pages workflow independently defines deployment of this repository's web edition.
+The essay describes external web sites, custom GPTs, and Ko-fi; those mentions do not establish implemented integrations. The Vite production base path is a build setting, not proof that this web edition has been deployed.
 
 ## Local skills
 
@@ -103,7 +103,7 @@ The skill cataloger can regenerate a skills inventory when explicitly requested.
 
 ## Validation
 
-Run `python -X utf8 scripts/validate-maintenance.py` for maintenance regression tests and bundled helper tests. CI runs this with the pinned Python and Node versions on Windows and Linux. The runner explicitly skips one optional Foundry promotion-mirror test when that external mirror is absent, preserving its frozen package hashes. For the web edition, run `npm ci`, `npm run check`, `npm run build`, and `npm run check:publication`. CI validates the application before publication.
+Run `python -X utf8 scripts/validate-maintenance.py` for maintenance regression tests and bundled helper tests. CI runs this with the pinned Python and Node versions on Windows and Linux. The runner explicitly skips one optional Foundry promotion-mirror test when that external mirror is absent, preserving its frozen package hashes. For the web edition, run `npm ci`, `npm run check`, `npm run build`, and `npm run check:publication`. CI validates the application build; publication is not configured by these checks.
 
 For document changes, use these checks as applicable:
 

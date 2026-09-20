@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Production builds use `npm run build` and output to `dist/`. The included GitHub Actions workflow deploys that bundle to GitHub Pages under `/3-years-with-chatgpt/`.
+Production builds use `npm run build` and output to `dist/`. The bundle uses `/3-years-with-chatgpt/` as its production base path. CI builds and validates it, but this repository does not currently configure a Pages deployment workflow or an active GitHub Pages site.
 
 ## Technology inventory
 
