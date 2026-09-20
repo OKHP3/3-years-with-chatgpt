@@ -1,0 +1,46 @@
+name: Maintenance validation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version-file: .python-version
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Record selected runtimes
+        run: |
+          python --version
+          node --version
+          git --version
+      - name: Validate maintenance and bundled helpers
+        run: python -X utf8 scripts/validate-maintenance.py
+      - name: Install web edition dependencies
+        run: npm ci
+      - name: Validate and build web edition
+        run: |
+          npm run check
+          npm run build
+          npm run check:publication
+      - name: Check whitespace
+        run: git diff --check

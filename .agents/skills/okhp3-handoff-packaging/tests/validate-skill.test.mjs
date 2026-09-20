@@ -1,11 +1,11 @@
 /**
- * validate-skill.test.mjs — publication-and-handoff-packaging
+ * validate-skill.test.mjs â€” publication-and-handoff-packaging
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
@@ -15,7 +15,7 @@ function read(rel) { return readFileSync(join(SKILL_ROOT, rel), 'utf-8'); }
 function exists(rel) { return existsSync(join(SKILL_ROOT, rel)); }
 
 function parseFrontmatter(content) {
-  const match = content.match(/^---\n([\s\S]*?)\n---/);
+  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) return null;
   const fm = {};
   for (const line of match[1].split('\n')) {
@@ -30,7 +30,7 @@ function parseFrontmatter(content) {
 
 test('SKILL.md exists', () => assert.ok(exists('SKILL.md')));
 test('name matches directory', () => {
-  assert.equal(parseFrontmatter(read('SKILL.md')).name, 'publication-and-handoff-packaging');
+  assert.equal(parseFrontmatter(read('SKILL.md')).name, 'okhp3-handoff-packaging');
 });
 test('bp_skill_version present', () => assert.ok(parseFrontmatter(read('SKILL.md')).bp_skill_version));
 test('standards_refs non-empty', () => assert.ok(read('SKILL.md').includes('ISO 9001')));
@@ -47,19 +47,19 @@ const FILES = [
 for (const f of FILES) test(`exists: ${f}`, () => assert.ok(exists(f)));
 
 test('buildPublicationBundle exports named function', async () => {
-  const mod = await import(join(SKILL_ROOT, 'scripts/build-publication-bundle.mjs'));
+  const mod = await import(pathToFileURL(join(SKILL_ROOT, 'scripts/build-publication-bundle.mjs')).href);
   assert.equal(typeof mod.buildPublicationBundle, 'function');
 });
 
 test('buildPublicationBundle returns error for missing dir', async () => {
-  const { buildPublicationBundle } = await import(join(SKILL_ROOT, 'scripts/build-publication-bundle.mjs'));
+  const { buildPublicationBundle } = await import(pathToFileURL(join(SKILL_ROOT, 'scripts/build-publication-bundle.mjs')).href);
   const result = buildPublicationBundle('/nonexistent/path/proc-test');
   assert.equal(result.valid, false);
   assert.ok(result.errors.length > 0);
 });
 
 test('buildPublicationBundle returns { valid, errors, warnings, manifest, approvals } shape', async () => {
-  const { buildPublicationBundle } = await import(join(SKILL_ROOT, 'scripts/build-publication-bundle.mjs'));
+  const { buildPublicationBundle } = await import(pathToFileURL(join(SKILL_ROOT, 'scripts/build-publication-bundle.mjs')).href);
   // Create a minimal temp dir with required files
   const tmp = join(tmpdir(), `bp-skill-test-${Date.now()}`);
   mkdirSync(tmp, { recursive: true });
