@@ -1,0 +1,31 @@
+{
+  "id": "./",
+  "name": "Three years with ChatGPT — OverKill Hill P³",
+  "short_name": "3 Years ChatGPT",
+  "description": "A visual field guide to three years of ChatGPT, GPTs, and the people shaping what comes next.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eee9df",
+  "theme_color": "#171612",
+  "icons": [
+    {
+      "src": "icons/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/app-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

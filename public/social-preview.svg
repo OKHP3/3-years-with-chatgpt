@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">Three years with ChatGPT — OverKill Hill P³</title>
+  <desc id="desc">An editorial field note with a 2022 to 2025 orbital timeline.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#171612" stroke-opacity=".055" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f0e7"/>
+      <stop offset="1" stop-color="#e8e2d7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#paper)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+
+  <path d="M0 0h18v640H0z" fill="#ff5b35"/>
+  <path d="M72 86h40" stroke="#ff5b35" stroke-width="4"/>
+  <text x="126" y="92" fill="#555149" font-family="DejaVu Sans Mono, monospace" font-size="15" letter-spacing="2.4">FIELD NOTE 01  /  THE AI SHIFT</text>
+
+  <text x="72" y="252" fill="#171612" font-family="DejaVu Serif, Georgia, serif" font-size="98" letter-spacing="-5">Three years</text>
+  <text x="72" y="360" fill="#ff5b35" font-family="DejaVu Serif, Georgia, serif" font-size="96" font-style="italic" letter-spacing="-5">with ChatGPT.</text>
+  <text x="76" y="426" fill="#3d3a34" font-family="DejaVu Sans, sans-serif" font-size="22">A visual field guide to the models, tools, tensions,</text>
+  <text x="76" y="459" fill="#3d3a34" font-family="DejaVu Sans, sans-serif" font-size="22">and human choices that followed.</text>
+
+  <circle cx="91" cy="552" r="21" fill="#171612"/>
+  <text x="91" y="557" text-anchor="middle" fill="#d9ff43" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700">OKH</text>
+  <text x="126" y="557" fill="#171612" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700">OverKill Hill P³</text>
+  <text x="76" y="598" fill="#69645b" font-family="DejaVu Sans Mono, monospace" font-size="12" letter-spacing="1.5">2022—2025  ·  8 CHAPTERS  ·  26 PAGES</text>
+
+  <g transform="translate(958 324)">
+    <ellipse rx="217" ry="248" fill="none" stroke="#171612" stroke-width="2.4" transform="rotate(-18)"/>
+    <ellipse rx="184" ry="218" fill="none" stroke="#ff5b35" stroke-width="2" transform="rotate(23)"/>
+    <ellipse rx="145" ry="188" fill="none" stroke="#171612" stroke-opacity=".3" stroke-width="1.5" transform="rotate(65)"/>
+    <circle cx="143" cy="-158" r="8" fill="#ff5b35"/>
+    <circle cx="-147" cy="107" r="6" fill="#d9ff43" stroke="#171612" stroke-width="1.5"/>
+    <text x="38" y="-116" fill="#171612" font-family="DejaVu Sans Mono, monospace" font-size="13" letter-spacing="2">THE TIMELINE</text>
+    <text x="0" y="-13" text-anchor="middle" fill="#171612" font-family="DejaVu Serif, Georgia, serif" font-size="88" letter-spacing="-5">2022</text>
+    <path d="M-70 21h140m-12-12 12 12-12 12" fill="none" stroke="#ff5b35" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="0" y="125" text-anchor="middle" fill="#171612" font-family="DejaVu Serif, Georgia, serif" font-size="88" letter-spacing="-5">2025</text>
+    <g transform="translate(-130 144) rotate(-9)">
+      <circle r="69" fill="#d9ff43"/>
+      <text y="-12" text-anchor="middle" fill="#171612" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="700" letter-spacing=".4">PEOPLE</text>
+      <text y="8" text-anchor="middle" fill="#171612" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="700" letter-spacing=".4">+ PROMPTS</text>
+      <text y="28" text-anchor="middle" fill="#171612" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="700" letter-spacing=".4">+ POSSIBILITY</text>
+    </g>
+  </g>
+
+  <path d="M1210 68v54m-27-27h54" stroke="#171612" stroke-opacity=".45" stroke-width="1.5"/>
+  <text x="1207" y="151" text-anchor="middle" fill="#69645b" font-family="DejaVu Sans Mono, monospace" font-size="10" letter-spacing="1">P³</text>
+</svg>

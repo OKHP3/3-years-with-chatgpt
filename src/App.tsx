@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUpRight, BookOpen, Download, Menu, X } from "lucide-react";
+import { initializeAnalytics } from "./analytics";
 import content from "./generated/content.json";
 import pdfUrl from "../docs/publication/linkedin-series-3-years-with-chatgpt.pdf?url";
 import docxUrl from "../docs/publication/linkedin-series-3-years-with-chatgpt.docx?url";
@@ -10,9 +11,13 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
+    const stopAnalytics = initializeAnalytics();
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && setMenuOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      stopAnalytics();
+    };
   }, []);
 
   return (

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <circle cx="256" cy="256" r="256" fill="#171612"/>
+  <circle cx="256" cy="256" r="202" fill="none" stroke="#eee9df" stroke-opacity=".7" stroke-width="8"/>
+  <ellipse cx="256" cy="256" rx="210" ry="104" fill="none" stroke="#ff5b35" stroke-width="10" transform="rotate(-32 256 256)"/>
+  <circle cx="394" cy="156" r="21" fill="#d9ff43"/>
+  <circle cx="103" cy="330" r="14" fill="#ff5b35"/>
+  <text x="256" y="278" text-anchor="middle" fill="#d9ff43" font-family="DejaVu Sans Mono, monospace" font-size="102" font-weight="700" letter-spacing="-9">OKH</text>
+  <text x="256" y="336" text-anchor="middle" fill="#eee9df" font-family="DejaVu Sans Mono, monospace" font-size="24" letter-spacing="7">P³</text>
+</svg>
