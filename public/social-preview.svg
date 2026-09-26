@@ -37,7 +37,7 @@
     <text x="0" y="-13" text-anchor="middle" fill="#171612" font-family="DejaVu Serif, Georgia, serif" font-size="88" letter-spacing="-5">2022</text>
     <path d="M-70 21h140m-12-12 12 12-12 12" fill="none" stroke="#ff5b35" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="0" y="125" text-anchor="middle" fill="#171612" font-family="DejaVu Serif, Georgia, serif" font-size="88" letter-spacing="-5">2025</text>
-    <g transform="translate(-130 144) rotate(-9)">
+    <g transform="translate(-145 206) rotate(-9)">
       <circle r="69" fill="#d9ff43"/>
       <text y="-12" text-anchor="middle" fill="#171612" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="700" letter-spacing=".4">PEOPLE</text>
       <text y="8" text-anchor="middle" fill="#171612" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="700" letter-spacing=".4">+ PROMPTS</text>

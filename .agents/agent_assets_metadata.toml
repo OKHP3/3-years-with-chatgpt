@@ -1,0 +1,58 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "ZgKt0qL96OC1KxnMaNldr"
+uri = "file://public/social-preview.png"
+type = "image"
+title = "Social preview image"
+description = "Original 1280×640 social card for the publication and the GitHub repository preview."
+logical_id = "344e85ee-310b-4ef0-a1e5-48e3a950e003"
+content_hash = "sha256:8c4f0401b945e1e94da8c641ee083f49435d4c4410e7450f2620b07621f8d201"
+size = 166394
+mtime_ms = 1790400748597
+storage_uri = "gcs://replit-rams-assets-picard/rams/assets/repl:3d0ab6a6-3e95-49dc-a34e-eef97c505739/344e85ee-310b-4ef0-a1e5-48e3a950e003/b35c17d9-18c7-47c8-b917-e1f431e79952"
+storage_version_token = "1790400960553580"
+content_type = "image/png"
+
+[[outputs]]
+id = "ZOiyjNPAVbb3SA8J-NORO"
+uri = "file://screenshots/replit-project-cover.jpg"
+type = "image"
+title = "Replit project cover"
+description = "1280×720 screenshot of the publication home page, ready to upload in the Replit spotlight settings."
+logical_id = "33da0299-ad77-4382-a038-7635be8d53d8"
+content_hash = "sha256:e5c9294edb026f414206f61cc395655a725e2e11c5597333a786d976910afb2e"
+size = 79813
+mtime_ms = 1790400915205
+storage_uri = "gcs://replit-rams-assets-picard/rams/assets/repl:3d0ab6a6-3e95-49dc-a34e-eef97c505739/33da0299-ad77-4382-a038-7635be8d53d8/9a452d8e-9856-44ee-abab-fdacd58ba146"
+storage_version_token = "1790400961132845"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "5ULtpB1ysJFaSszxLs8Ji"
+uri = "file://public/icons/app-icon-512.png"
+type = "image"
+title = "Publication app icon"
+description = "512×512 OverKill Hill publication icon for app and pinned-home-screen use."
+logical_id = "62ca986f-2cec-43a9-8ec9-a786d77f342b"
+content_hash = "sha256:525b34582d27827343b5c3dd3f89fb3870af4c96e72cac5ff5484fefcce74743"
+size = 66398
+mtime_ms = 1790400536301
+storage_uri = "gcs://replit-rams-assets-picard/rams/assets/repl:3d0ab6a6-3e95-49dc-a34e-eef97c505739/62ca986f-2cec-43a9-8ec9-a786d77f342b/22cf068d-ae91-4bd8-9eb7-146f61370dc7"
+storage_version_token = "1790400961681851"
+content_type = "image/png"
+
+[[outputs]]
+id = "BYwpx2uY5Dof3KdmxLmqD"
+uri = "file://public/icons/avatar-512.png"
+type = "image"
+title = "OverKill Hill avatar"
+description = "512×512 circular brand avatar for profile surfaces."
+logical_id = "c7a6bb96-4811-4238-ae2d-9f76f5611246"
+content_hash = "sha256:cfc26366af5f5d6dfb36368adf4447530568fba7fad6f83603c4bcd93a01d413"
+size = 79359
+mtime_ms = 1790400536457
+storage_uri = "gcs://replit-rams-assets-picard/rams/assets/repl:3d0ab6a6-3e95-49dc-a34e-eef97c505739/c7a6bb96-4811-4238-ae2d-9f76f5611246/bc813890-8cc1-4b43-9b98-bfcbd400c65c"
+storage_version_token = "1790400962272195"
+content_type = "image/png"

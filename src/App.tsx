@@ -25,7 +25,7 @@ function App() {
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Back to top">
           <span className="brand-mark">OKH</span>
-          <span>OverKill Hill P³</span>
+          <span>OverKill{"\u00a0"}Hill{"\u00a0"}P³</span>
         </a>
         <nav className={menuOpen ? "nav open" : "nav"} aria-label="Primary navigation">
           <a href="#story" onClick={() => setMenuOpen(false)}>The story</a>
@@ -100,7 +100,7 @@ function App() {
       </main>
 
       <footer>
-        <div className="brand"><span className="brand-mark">OKH</span><span>OverKill Hill P³</span></div>
+        <div className="brand"><span className="brand-mark">OKH</span><span>OverKill{"\u00a0"}Hill{"\u00a0"}P³</span></div>
         <p>Revolutionizing AI architecture for the future of systems.</p>
         <a href="https://overkillhill.com" target="_blank" rel="noreferrer">overkillhill.com <ArrowUpRight size={14} /></a>
       </footer>
