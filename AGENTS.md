@@ -144,3 +144,5 @@ For image changes, verify that all eight assets remain present, ordered, and 120
 Update this guide when the canonical title, source format, artifact set, publication workflow, or validation commands change. Keep confirmed facts, inferences, and unknowns labeled so future agents do not turn repository names or essay claims into unsupported project facts.
 
 Technology and maintenance sections verified: 2026-09-18. Earlier publication rendering observations were not rerun because the artifacts were unchanged.
+
+## Imported Claude Cowork project instructions
