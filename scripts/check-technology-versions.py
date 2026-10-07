@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check tracked technology facts against current stable release pages."""
+"""Check tracked technology facts against current stable release sources."""
 
 import json
 import sys
@@ -22,6 +22,23 @@ def latest_for(check):
         repository = check.split(":", 1)[1]
         release = get_json(f"https://api.github.com/repos/{repository}/releases/latest")
         return release["tag_name"].lstrip("v")
+    if check.startswith("npm-package:"):
+        package = check.split(":", 1)[1]
+        metadata = get_json(f"https://registry.npmjs.org/{package}")
+        return metadata["dist-tags"]["latest"]
+    if check == "node-lts":
+        releases = get_json("https://nodejs.org/dist/index.json")
+        stable_lts = [
+            release["version"].lstrip("v")
+            for release in releases
+            if release.get("lts") and "-" not in release["version"]
+        ]
+        if not stable_lts:
+            raise RuntimeError("Could not find a stable Node.js LTS release")
+        return max(
+            stable_lts,
+            key=lambda version: tuple(int(part) for part in version.split(".")),
+        )
     if check == "python-feature":
         releases = get_json("https://peps.python.org/api/python-releases.json")["metadata"]
         stable = [

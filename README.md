@@ -17,7 +17,7 @@ Production builds use `npm run build` and output to `dist/`. The included GitHub
 
 The audited publication technology inventory, including current evidence and stable-release references, is maintained in [docs/technology-versions.json](docs/technology-versions.json). Publication assets use Python helper scripts, WeasyPrint, DOCX/OOXML, PDF, PNG, Markdown, and GitHub Actions. The interactive edition adds Node.js, TypeScript, Vite, React, and Tailwind CSS.
 
-The scheduled [technology version check](.github/workflows/technology-version-check.yml) checks stable Python and WeasyPrint releases weekly. It opens or updates a GitHub issue when the recorded stable version changes. Dependabot tracks the GitHub Actions used by that workflow. A human should review the release notes and regenerate publication artifacts where appropriate; the workflow does not silently rewrite DOCX or PDF files.
+The scheduled [technology version check](.github/workflows/technology-version-check.yml) checks stable Python and WeasyPrint releases, the latest Node.js LTS, and the core web-edition package releases weekly. It opens or updates a GitHub issue when a recorded stable version changes. Dependabot tracks the GitHub Actions used by that workflow. A human must review compatibility before changing publication-generation tooling; the workflow does not regenerate or rewrite DOCX or PDF files.
 
 ## Repository layout
 

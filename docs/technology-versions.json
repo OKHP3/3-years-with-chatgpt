@@ -1,5 +1,5 @@
 {
-  "auditedOn": "2026-07-20",
+  "auditedOn": "2026-10-06",
   "technologies": [
     {
       "name": "Git",
@@ -18,12 +18,53 @@
       "check": "python-feature"
     },
     {
+      "name": "Node.js",
+      "role": "JavaScript runtime in GitHub Pages CI",
+      "current": "22 (workflow pin; local development runtime not pinned)",
+      "latestStable": "24.21.0",
+      "source": "https://nodejs.org/dist/index.json",
+      "check": "node-lts"
+    },
+    {
       "name": "WeasyPrint",
-      "role": "PDF generation tool documented for the committed PDF",
+      "role": "Producer recorded in the committed PDF metadata",
       "current": "65.1",
-      "latestStable": "69.0",
+      "latestStable": "70.0",
       "source": "https://github.com/Kozea/WeasyPrint/releases",
-      "check": "github-release:Kozea/WeasyPrint"
+      "check": "github-release:Kozea/WeasyPrint",
+      "review": "70.0 is a release reference only. Compatibility with the committed publication workflow has not been evaluated; the committed PDF records producer 65.1."
+    },
+    {
+      "name": "TypeScript",
+      "role": "Type checking and compilation for the web edition",
+      "current": "7.0.2 (package-lock.json)",
+      "latestStable": "7.0.2",
+      "source": "https://registry.npmjs.org/typescript",
+      "check": "npm-package:typescript"
+    },
+    {
+      "name": "Vite",
+      "role": "Development server and web-edition bundler",
+      "current": "8.3.0 (package-lock.json)",
+      "latestStable": "8.3.3",
+      "source": "https://registry.npmjs.org/vite",
+      "check": "npm-package:vite"
+    },
+    {
+      "name": "React",
+      "role": "UI framework for the web edition",
+      "current": "19.3.0 (react and react-dom in package-lock.json)",
+      "latestStable": "19.3.0",
+      "source": "https://registry.npmjs.org/react",
+      "check": "npm-package:react"
+    },
+    {
+      "name": "Tailwind CSS",
+      "role": "Styling framework and Vite integration for the web edition",
+      "current": "4.3.3 (tailwindcss and @tailwindcss/vite in package-lock.json)",
+      "latestStable": "4.3.3",
+      "source": "https://registry.npmjs.org/tailwindcss",
+      "check": "npm-package:tailwindcss"
     },
     {
       "name": "GitHub Actions",
