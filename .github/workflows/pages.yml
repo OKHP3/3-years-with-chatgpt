@@ -30,8 +30,8 @@ jobs:
           python-version: "3.13"
       - run: npm ci
       - run: npm run build
-      - run: npm run check:publication
       - run: cp dist/index.html dist/404.html
+      - run: npm run check:publication -- --require-404
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
