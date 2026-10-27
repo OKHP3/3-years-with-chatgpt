@@ -3,6 +3,8 @@
 Audit date: 2026-09-18 (America/Chicago). Release checks also ran on 2026-09-19 UTC.
 Baseline: `cbb225d9980d49ebc01129120a9b16a368447c6f`, matched local HEAD and GitHub main at inspection.
 
+The September sections below are historical snapshots. The [October 26 reconciliation](#october-26-completion-reconciliation) records the current web stack, environment declarations, fresh release comparisons, and remaining automation holds.
+
 ## Decision and scope
 
 Identify the technologies this repository actually executes or stores, verify current stable releases, and keep supported tooling current through tested updates. The September 18 baseline was a publication archive with executable maintenance and bundled skill helpers. Main subsequently added a Vite/React web edition; the September 20 reconciliation below extends that baseline.
@@ -100,7 +102,7 @@ At audit, the repository returned `default_workflow_permissions=read` and `can_a
 | WeasyPrint and publication generation | Editor/build owner when source is recovered or before republication | Recover the canonical manuscript and original generation recipe; create a locked generator environment; migrate 65.1 to the reviewed stable release; regenerate DOCX/PDF together; compare text, citations, metadata and every page. The current 26-page PDF and previously documented 28-page DOCX risk remain unresolved. |
 | Standards, schema dialects and custom YAML parser | Repository owner quarterly, starting 2026-12-18, or on relevant artifact change | Recheck the linked specifications. Change only where compatibility requires it. Test fixtures before migrating Draft-07 to 2020-12. Do not convert valid static artifacts just because a specification has a newer edition. |
 | Hosted OS, Bash and GitHub services | Maintainer on image migration announcements or CI failure | Inspect the recorded image/tool versions and upstream runner notes; verify both operating systems. GitHub supplies security/package updates. |
-| Future third-party dependencies | Contributor adding a dependency | Add a manifest and lockfile, register the appropriate Dependabot ecosystem and directory, extend this inventory and validation. No package installation is needed today. |
+| Third-party dependencies | Contributor adding a dependency | Keep the root manifest, lockfile, inventory and Dependabot registration aligned. The web edition uses `npm ci`; the bundled helper packages remain dependency-free. |
 
 ### Local commands
 
@@ -131,12 +133,86 @@ The online checker accepts `GH_TOKEN` or `GITHUB_TOKEN` for authenticated GitHub
 | Latest release values are current at retrieval | Confirmed snapshot | Official sources above and live resolver output | Wrong candidate version | Weekly resolver and no-downgrade checks |
 | Original publication is reproducible | Unknown | No manuscript/build recipe/lockfile found | Changed or irreproducible content | Recover source before regeneration |
 | Replit matches local/GitHub tooling | Unknown | Connector returned reauthentication required | Unsupported cross-host parity claim | Reauthenticate and inspect the actual project |
-| CI pins provide a sustainable update path | Proposal implemented, activation pending merge | Workflow, tests and bounded file updates | Stale runtimes or blocked proposals | Merge reviewed change, enable PR creation or use patches, then manually run the workflow |
+| CI pins provide a sustainable update path | Implementation merged; automatic PR creation remains blocked | Workflow, tests, bounded file updates and October 19 run below | Stale runtimes or blocked proposals | Verify candidate runtimes, then resolve the owner-controlled PR policy or retain the report/patch review lane |
 
-Next action: review and merge the tested maintenance change, then run **Technology version check** on the default branch and verify its report and PR-creation policy.
+The original maintenance implementation is already merged. Current verification and remaining holds are recorded in the October 26 reconciliation below.
 
 ## September 20 main reconciliation
 
 Main added a static Vite/React web edition after the original audit. The root `package.json` and `package-lock.json` now establish application dependencies; their declared and locked versions are recorded in `applicationDependencies` in the JSON inventory. These are installed-source observations, not new upstream freshness claims. Dependabot monitors the root npm dependencies. The Windows/Linux validation workflow now installs the lockfile, checks TypeScript, builds the web edition, and validates publication output as well as the existing maintenance checks. The DOCX, PDF, and eight social images remain unchanged.
 
 The frozen Foundry test package is staged byte-for-byte outside a directory named `workspace` before execution. This prevents its historical fixture exclusion from accidentally excluding the entire package when the checkout itself is under `/workspace`; the existing optional external-mirror exception remains explicit.
+
+## October 26 completion reconciliation
+
+As-of date: **2026-10-26, America/Chicago**. The fresh official-source check finished at **2026-10-27T03:24:01.447909+00:00**. Those dates identify the same client evening and UTC retrieval window. Source observations below use `cc8befb` as their base commit. Historical `current` fields in the JSON inventory remain unchanged; the separately dated application and workstation observations describe this inspection.
+
+### Application packages
+
+Every direct root package is compared with its official npm `latest` endpoint. A numeric stable version is required; a prerelease value is an incomplete check. The declarations and resolved versions below come from `package.json` and `package-lock.json`, rather than an inference from prose or a Replit preview.
+
+| Package and primary release source | Role | Declared | Locked | Latest stable observed |
+| --- | --- | --- | --- | --- |
+| [@tailwindcss/vite](https://registry.npmjs.org/@tailwindcss%2Fvite/latest) | Tailwind Vite integration | ^4.3.3 | 4.3.3 | 4.3.3 |
+| [@types/node](https://registry.npmjs.org/@types%2Fnode/latest) | Node TypeScript declarations | ^26.6.2 | 26.6.2 | 26.6.5 |
+| [@types/react](https://registry.npmjs.org/@types%2Freact/latest) | React TypeScript declarations | ^19.3.0 | 19.3.0 | 19.3.0 |
+| [@types/react-dom](https://registry.npmjs.org/@types%2Freact-dom/latest) | React DOM TypeScript declarations | ^19.3.0 | 19.3.0 | 19.3.0 |
+| [@vitejs/plugin-react](https://registry.npmjs.org/@vitejs%2Fplugin-react/latest) | React Vite integration | ^6.1.1 | 6.1.1 | 6.1.2 |
+| [lucide-react](https://registry.npmjs.org/lucide-react/latest) | UI icons | ^1.47.0 | 1.47.0 | 1.61.0 |
+| [react](https://registry.npmjs.org/react/latest) | UI components | ^19.3.0 | 19.3.0 | 19.3.1 |
+| [react-dom](https://registry.npmjs.org/react-dom/latest) | Browser rendering | ^19.3.0 | 19.3.0 | 19.3.1 |
+| [tailwindcss](https://registry.npmjs.org/tailwindcss/latest) | CSS build tooling | ^4.3.3 | 4.3.3 | 4.3.3 |
+| [typescript](https://registry.npmjs.org/typescript/latest) | Type checking and compilation | ^7.0.2 | 7.0.2 | 7.0.2 |
+| [vite](https://registry.npmjs.org/vite/latest) | Development server and static build | ^8.3.4 | 8.3.4 | 8.3.5 |
+
+The lockfile contains **115 package entries**, including transitive and platform-optional packages. It is the canonical complete list of their exact resolved versions, URLs and integrity values; that count is not an installed-package count for every host. Dependabot's root npm lane resolves compatible package and transitive updates through reviewed lockfile changes. A TypeScript declaration package such as `@types/node` does not select or install a Node runtime.
+
+### Runtime, maintenance and producer releases
+
+These fresh release observations supersede the earlier latest-release column. The original machine observations remain historical. Workstation upgrades, Action reference changes and paired publication regeneration retain their separate review lanes.
+
+This repair proposes repository runtime pins of Python **3.15.2** and Node LTS **24.22.1**. The table records the pre-change `cc8befb` inspection; the proposed pins require the Windows/Linux maintenance and web-build checks before merging. This does not upgrade the workstation or Replit runtime modules.
+
+| Technology | In-place evidence at this inspection | Latest stable observed / primary source |
+| --- | --- | --- |
+| Git / Git for Windows | Local `2.56.0.windows.3` | [Git 2.56.0](https://git-scm.com/); [Windows 2.56.0.windows.4](https://github.com/git-for-windows/git/releases/latest) |
+| Python | Default `3.14.0rc1`; explicit helper interpreter `3.13.14`; CI pin `3.14.7` | [3.15.2](https://www.python.org/downloads/) |
+| Node.js LTS | Local `24.11.1`; CI pin `24.21.0` | [24.22.1](https://nodejs.org/dist/index.json) |
+| Node.js Current | No routine execution pin | [26.12.1](https://nodejs.org/dist/index.json) |
+| npm | Local `11.6.2`; no independent repository pin | [12.2.1](https://registry.npmjs.org/npm/latest) |
+| GitHub CLI | Local `2.96.0` | [2.103.3](https://github.com/cli/cli/releases/latest) |
+| WeasyPrint | `65.1` is historical PDF producer metadata; generator environment remains unknown | [70.0](https://github.com/Kozea/WeasyPrint/releases/latest) |
+| actions/checkout | SHA pinned, v7.0.1 | [7.0.1](https://github.com/actions/checkout/releases/latest) |
+| actions/setup-python | SHA pinned, v7.0.0 | [7.1.0](https://github.com/actions/setup-python/releases/latest) |
+| actions/setup-node | SHA pinned, v7.0.0 | [7.1.0](https://github.com/actions/setup-node/releases/latest) |
+| actions/upload-artifact | SHA pinned, v7.0.1 | [7.0.2](https://github.com/actions/upload-artifact/releases/latest) |
+| peter-evans/create-pull-request | SHA pinned, v8.1.1 | [8.1.1](https://github.com/peter-evans/create-pull-request/releases/latest) |
+
+### Language, format and hosted-environment boundaries
+
+The original DOCX, PDF, PNG, XML, ZIP, Markdown, YAML, JSON and JSON Schema observations and standards-review lane remain applicable. Additional source-backed declarations in the web edition are:
+
+| Technology | In-place evidence | Version or update boundary |
+| --- | --- | --- |
+| Web ECMAScript target | `tsconfig.app.json` targets ES2022 with ES2022/DOM/DOM.Iterable libraries; module syntax is ESNext | The [ECMAScript standard](https://ecma-international.org/publications-and-standards/standards/ecma-262/) is separate from the TypeScript package. Browser support determines target changes. |
+| HTML | `index.html` uses the HTML doctype | [WHATWG Living Standard](https://html.spec.whatwg.org/multipage/); no numbered stable package version or conformance pin. |
+| CSS | `src/styles.css`, Tailwind and Vite integration | [W3C modular CSS standards](https://www.w3.org/Style/CSS/); CSS Snapshot 2026 is an informational module snapshot, not a single software release to install. |
+| TOML | `.replit` configuration syntax | [TOML 1.1.0](https://toml.io/en/) is the current specification; the Replit parser version and accepted dialect are unverified. |
+| Replit runtime modules | `.replit` declares `python-3.12` and `nodejs-20` | These [host configuration declarations](https://docs.replit.com/features/project-setup/configuration) differ from CI pins. Exact running patch versions and currently offered module choices require live host inspection. |
+| Replit Nix environment | `.replit` declares `stable-25_05` | The [Replit channel declaration](https://docs.replit.com/features/project-setup/configuration) does not establish the installed Nix executable, NixOS release, or resolved package versions. Available channel choices remain unverified. |
+| Google Fonts | CSS requests DM Mono, Newsreader and Outfit through `fonts.googleapis.com/css2` | [Google's CSS v2 API](https://developers.google.com/fonts/docs/css2) is managed externally. Individual served font build versions are unpinned and unknown; validate rendering when changing the app. |
+
+Next.js remains absent. Mermaid remains a fixture/guidance reference without a renderer or CLI dependency. Replit has real configuration declarations and is therefore included above; Notion, ChatGPT desktop, VS Code, browsers and Explorer remain user tools rather than declared application dependencies.
+
+### Update mechanism and verified limitations
+
+The checker now performs **24 versioned release lookups**: the 13 maintenance/tool feeds plus all 11 root npm packages. It reads the actual root lockfile for each application comparison and reports a newly added or removed unregistered direct dependency as incomplete. `--update` can refresh audit release references and Python/Node candidate pins. Dependabot owns npm package and lockfile edits. A package already recorded at the latest stable release but still locked to an older version remains visible as drift without generating date-only audit PRs.
+
+The scheduled workflow's source check and report/patch retention are active. The proposal path has two separately evidenced limits:
+
+- [October 19 run 39231636682](https://github.com/OKHP3/3-years-with-chatgpt/actions/runs/39231636682) passed candidate maintenance tests, then GitHub rejected automatic PR creation because Actions was not permitted to create or approve pull requests. Repository policy remains an owner-controlled activation decision. Saved patches remain available for manual review; a report-only success does not verify automatic PR creation.
+- [October 26 run 40301727548](https://github.com/OKHP3/3-years-with-chatgpt/actions/runs/40301727548) found Python 3.15.2 but its candidate-install step could not yet find an Ubuntu 24.04 x64 build. The [official Python-build manifest](https://raw.githubusercontent.com/actions/python-versions/main/versions-manifest.json) subsequently listed stable 3.15.2 builds for Linux 24.04 and Windows x64. That changed evidence permits one bounded validation attempt. It does not retroactively turn the failed run into a pass.
+
+The refresh job validates candidate helper runtimes on Linux. Before merging any proposal, verify **Maintenance validation** on the proposal branch for its pinned Python/Node pair and web build on Windows and Linux. A PR created with `GITHUB_TOKEN` does not by itself prove that CI ran. GitHub's current [workflow-trigger rules](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow) describe approval-required runs for automatically created or updated PRs. Approve pending workflow runs when offered, or use the existing `workflow_dispatch` validation lane, then verify the checks for the exact proposal revision.
+
+The scoped offline release tests cover stable npm parsing, scoped registry URLs, actual-lock comparisons, inventory omissions, no-downgrade behavior, historical-observation preservation, and npm-file immutability. Full maintenance/build results and Replit synchronization evidence belong in the thread's completion ledger. No publication or hosted-runtime deployment is established by these source checks.

@@ -9,6 +9,7 @@
     "dev": "npm run content && vite --host 0.0.0.0",
     "build": "npm run content && tsc -b && vite build",
     "check:publication": "python3 scripts/validate-publication.py dist",
+    "test:publication": "python3 -m unittest discover -s tests -p test_validate_publication.py -v",
     "check": "tsc -b --pretty false",
     "preview": "vite preview --host 0.0.0.0"
   },

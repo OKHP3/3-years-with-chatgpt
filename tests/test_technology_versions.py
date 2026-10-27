@@ -60,11 +60,22 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             versions.latest_for("typo")
 
+    def test_scoped_npm_package_uses_official_registry(self):
+        with patch.object(versions, "get_json", return_value={"version": "6.1.2"}) as fetched:
+            self.assertEqual(versions.latest_for("npm-package:@vitejs/plugin-react"), "6.1.2")
+            fetched.assert_called_once_with("https://registry.npmjs.org/@vitejs%2Fplugin-react/latest")
+
+    def test_npm_latest_must_be_a_stable_version(self):
+        with patch.object(versions, "get_json", return_value={"version": "7.0.0-beta.1"}):
+            with self.assertRaises(ValueError):
+                versions.latest_for("npm-package:fixture")
+
     def test_gzip_and_token_host_boundary(self):
         class Response(io.BytesIO):
             headers = {"Content-Encoding": "gzip"}
         for url, authorized in [("https://api.github.com/repos/test/repo/releases/latest", True),
-                                ("https://www.python.org/downloads/", False)]:
+                                ("https://www.python.org/downloads/", False),
+                                ("https://registry.npmjs.org/@vitejs%2Fplugin-react/latest", False)]:
             with patch.dict(os.environ, {"GH_TOKEN": "fixture-token"}), patch.object(
                 versions, "urlopen", return_value=Response(gzip.compress(b'{"ok":true}'))
             ) as opened:
@@ -137,6 +148,82 @@ class UpdateTests(unittest.TestCase):
         with patch.object(versions, "audit", return_value=([{"name": "Python", "previous": "3.14.6", "latest": "3.14.7", "pin": "3.14.6", "changed": True}], [])), contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(versions.main(["--root", str(self.root)]), 1)
         self.assertEqual(self.path.read_bytes(), before)
+
+
+class ApplicationTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.root = Path(self.directory.name)
+        (self.root / "docs").mkdir()
+        self.path = self.root / "docs/technology-versions.json"
+        self.package_path = self.root / "package.json"
+        self.lock_path = self.root / "package-lock.json"
+        self.package = {"dependencies": {"@scope/fixture": "^1.0.0"}}
+        self.lock = {"packages": {"": self.package, "node_modules/@scope/fixture": {"version": "1.2.0"}}}
+        self.manifest = {"technologies": [], "applicationDependencies": {
+            "observedOn": "2026-09-20", "sourceCommit": "historical-source",
+            "packages": {"@scope/fixture": {"declared": "^1.0.0", "locked": "1.0.0", "latestStable": "1.1.0"}}
+        }}
+        self.save()
+
+    def save(self):
+        for path, value in ((self.path, self.manifest), (self.package_path, self.package), (self.lock_path, self.lock)):
+            path.write_text(json.dumps(value), encoding="utf-8")
+
+    def test_actual_lock_version_is_reported_instead_of_snapshot(self):
+        rows, errors = versions.audit(self.manifest, self.root, lambda _: "1.3.0")
+        self.assertEqual(errors, [])
+        self.assertEqual(rows[0]["pin"], "1.2.0")
+        self.assertTrue(rows[0]["changed"])
+        report = versions.render_report(rows, errors)
+        self.assertIn("| @scope/fixture | 1.1.0 | 1.3.0 | 1.2.0 | update available |", report)
+        self.assertIn("Dependabot owns package and lockfile updates", report)
+
+    def test_missing_inventory_and_unresolved_lock_are_incomplete(self):
+        self.package["devDependencies"] = {"new-fixture": "^1.0.0"}
+        self.lock["packages"].pop("node_modules/@scope/fixture")
+        self.save()
+        rows, errors = versions.audit(self.manifest, self.root, lambda _: "1.3.0")
+        self.assertEqual(rows, [])
+        self.assertTrue(any("missing direct dependencies: new-fixture" in error for error in errors))
+        self.assertTrue(any("no resolved version" in error for error in errors))
+
+    def test_removed_direct_dependency_requires_inventory_review(self):
+        self.package["dependencies"] = {}
+        self.save()
+        _, errors = versions.audit(self.manifest, self.root, lambda _: "1.3.0")
+        self.assertIn("Root npm inventory: no longer declared: @scope/fixture", errors)
+
+    def test_npm_source_cannot_downgrade_current_lock(self):
+        rows, errors = versions.audit(self.manifest, self.root, lambda _: "1.1.0")
+        self.assertEqual(rows, [])
+        self.assertIn("older than repository pin 1.2.0", errors[0])
+
+    def test_reference_updates_leave_npm_files_and_observations_unchanged(self):
+        before = {path: path.read_bytes() for path in (self.package_path, self.lock_path)}
+        observed = dict(self.manifest["applicationDependencies"])
+        rows, errors = versions.audit(self.manifest, self.root, lambda _: "1.3.0")
+        self.assertEqual(errors, [])
+        self.assertTrue(versions.prepare_updates(self.manifest, rows, self.root, self.path))
+        updated = json.loads(self.path.read_text(encoding="utf-8"))
+        application = updated["applicationDependencies"]
+        self.assertEqual(application["observedOn"], observed["observedOn"])
+        self.assertEqual(application["sourceCommit"], observed["sourceCommit"])
+        self.assertEqual(application["packages"]["@scope/fixture"]["locked"], "1.0.0")
+        self.assertEqual(application["packages"]["@scope/fixture"]["latestStable"], "1.3.0")
+        self.assertTrue(all(path.read_bytes() == content for path, content in before.items()))
+        rows, errors = versions.audit(updated, self.root, lambda _: "1.3.0")
+        self.assertTrue(rows[0]["changed"])  # Dependabot still owns the outdated lock.
+        metadata = self.path.read_bytes()
+        self.assertFalse(versions.prepare_updates(updated, rows, self.root, self.path))
+        self.assertEqual(self.path.read_bytes(), metadata)
+
+    def test_unrecorded_npm_release_is_explicit_in_report(self):
+        self.manifest["applicationDependencies"]["packages"]["@scope/fixture"].pop("latestStable")
+        rows, errors = versions.audit(self.manifest, self.root, lambda _: "1.2.0")
+        self.assertEqual(errors, [])
+        self.assertIn("| not recorded | 1.2.0 | 1.2.0 |", versions.render_report(rows, errors))
 
 
 if __name__ == "__main__":
