@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
   "auditedOn": "2026-09-18",
-  "releasesCheckedOn": "2026-09-18",
+  "releasesCheckedOn": "2026-10-27",
   "auditCommit": "cbb225d9980d49ebc01129120a9b16a368447c6f",
-  "scope": "Publication artifacts, maintenance automation, bundled executable skill helpers. Machine observations are audit snapshots, not repository pins. September 20 reconciliation includes the static web edition; application versions are repository observations, not fresh release checks.",
+  "scope": "Publication artifacts, maintenance automation, bundled executable skill helpers, and the static web edition. Historical technology current fields remain dated audit observations, not repository pins. applicationDependencies records its separately dated source observation; live checks read the actual root manifest and lockfile.",
   "technologies": [
     {
       "name": "Git",
       "role": "Version control",
       "current": "2.55.0 (local Git core)",
-      "latestStable": "2.55.0",
+      "latestStable": "2.56.0",
       "check": "git",
       "source": "https://git-scm.com/",
       "evidence": "git --version",
@@ -19,7 +19,7 @@
       "name": "Git for Windows",
       "role": "Windows distribution",
       "current": "2.55.0.windows.5",
-      "latestStable": "2.55.0.windows.5",
+      "latestStable": "2.56.0.windows.4",
       "check": "github-release:git-for-windows/git",
       "source": "https://github.com/git-for-windows/git/releases/latest",
       "evidence": "git --version",
@@ -29,7 +29,7 @@
       "name": "Python",
       "role": "Maintenance and skill helpers",
       "current": "Default 3.14.0rc1; stable installs 3.13.14 and 3.12.10; prior CI selector 3.x",
-      "latestStable": "3.14.7",
+      "latestStable": "3.15.2",
       "check": "python",
       "source": "https://www.python.org/downloads/",
       "evidence": "25 tracked Python files at audit; only standard-library imports",
@@ -39,7 +39,7 @@
       "name": "Node.js LTS",
       "role": "Bundled JavaScript helpers",
       "current": "24.11.1 local; no prior repository pin",
-      "latestStable": "24.21.0",
+      "latestStable": "24.22.1",
       "check": "node-lts",
       "source": "https://nodejs.org/en/download/",
       "evidence": "17 .mjs, 2 .cjs; node --version",
@@ -49,7 +49,7 @@
       "name": "Node.js Current",
       "role": "Release awareness for the same runtime",
       "current": "Not selected for routine execution",
-      "latestStable": "26.9.0",
+      "latestStable": "26.12.1",
       "check": "node-current",
       "source": "https://nodejs.org/en/download/",
       "evidence": "Node release index distinguishes Current and LTS",
@@ -59,7 +59,7 @@
       "name": "npm",
       "role": "Optional test-command launcher",
       "current": "11.6.2 local; seven dependency-free package.json files, version 0.1.0",
-      "latestStable": "12.0.2",
+      "latestStable": "12.2.1",
       "check": "npm",
       "source": "https://registry.npmjs.org/npm/latest",
       "evidence": "npm --version; seven package manifests",
@@ -69,7 +69,7 @@
       "name": "GitHub CLI",
       "role": "Workflow issue and pull-request administration",
       "current": "2.96.0 local; hosted runner version is not pinned",
-      "latestStable": "2.101.0",
+      "latestStable": "2.103.3",
       "check": "github-release:cli/cli",
       "source": "https://github.com/cli/cli/releases/latest",
       "evidence": "gh --version; existing workflow uses gh",
@@ -99,7 +99,7 @@
       "name": "actions/setup-python",
       "role": "CI Python installation",
       "current": "v7 major selector before audit; now SHA pinned, v7.0.0",
-      "latestStable": "7.0.0",
+      "latestStable": "7.1.0",
       "check": "github-release:actions/setup-python",
       "source": "https://github.com/actions/setup-python/releases/latest",
       "evidence": ".github/workflows/*.yml",
@@ -109,7 +109,7 @@
       "name": "actions/setup-node",
       "role": "CI Node installation added by this change",
       "current": "SHA pinned, v7.0.0",
-      "latestStable": "7.0.0",
+      "latestStable": "7.1.0",
       "check": "github-release:actions/setup-node",
       "source": "https://github.com/actions/setup-node/releases/latest",
       "evidence": ".github/workflows/*.yml",
@@ -119,7 +119,7 @@
       "name": "actions/upload-artifact",
       "role": "Downloadable report and update patch added by this change",
       "current": "SHA pinned, v7.0.1",
-      "latestStable": "7.0.1",
+      "latestStable": "7.0.2",
       "check": "github-release:actions/upload-artifact",
       "source": "https://github.com/actions/upload-artifact/releases/latest",
       "evidence": ".github/workflows/technology-version-check.yml",
@@ -264,18 +264,91 @@
       "source": "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
       "evidence": "docProps/app.xml and pdfinfo",
       "updatePolicy": "Authoring applications and original build host remain unknown."
+    },
+    {
+      "name": "Web ECMAScript target",
+      "role": "Application compilation target",
+      "current": "ES2022 target and ES2022/DOM/DOM.Iterable libraries; ESNext modules",
+      "latestStable": "ECMAScript 2026, ECMA-262 edition 17",
+      "check": "standard",
+      "source": "https://ecma-international.org/publications-and-standards/standards/ecma-262/",
+      "evidence": "tsconfig.app.json and tsconfig.node.json",
+      "observedOn": "2026-10-26",
+      "updatePolicy": "Preserve the explicit target until browser support and application tests justify a change. The language standard is separate from the TypeScript package version."
+    },
+    {
+      "name": "HTML",
+      "role": "Web document format",
+      "current": "HTML doctype and index.html; no conformance version pin",
+      "latestStable": "WHATWG Living Standard; no numbered stable package release",
+      "check": "standard",
+      "source": "https://html.spec.whatwg.org/multipage/",
+      "evidence": "index.html",
+      "observedOn": "2026-10-26",
+      "updatePolicy": "Review browser compatibility and rendered output on relevant changes; no automatic document-format migration."
+    },
+    {
+      "name": "CSS",
+      "role": "Web styling language",
+      "current": "src/styles.css and Tailwind-generated CSS; no CSS module conformance pin",
+      "latestStable": "Modular W3C standards; CSS Snapshot 2026 is an informational module snapshot",
+      "check": "standard",
+      "source": "https://www.w3.org/Style/CSS/",
+      "evidence": "src/styles.css and vite.config.ts",
+      "observedOn": "2026-10-26",
+      "updatePolicy": "Tailwind package updates use Dependabot; CSS language changes require browser and visual checks rather than a fictitious single CSS version upgrade."
+    },
+    {
+      "name": "TOML",
+      "role": "Replit environment configuration format",
+      "current": ".replit uses TOML syntax; host parser and dialect version are unverified",
+      "latestStable": "1.1.0",
+      "check": "standard",
+      "source": "https://toml.io/en/",
+      "evidence": ".replit",
+      "observedOn": "2026-10-26",
+      "updatePolicy": "Review vendor syntax before changing configuration. No standalone TOML parser is installed by this repository."
+    },
+    {
+      "name": "Replit runtime modules",
+      "role": "Hosted development environment declaration",
+      "current": "python-3.12 and nodejs-20 declared; exact running patch versions unverified",
+      "latestStable": "Host-supported module availability unverified; latest Python and Node releases are tracked separately",
+      "check": "managed",
+      "source": "https://docs.replit.com/features/project-setup/configuration",
+      "evidence": ".replit modules",
+      "observedOn": "2026-10-26",
+      "updatePolicy": "Compare declarations with tested CI pins, then verify supported modules and actual host compatibility before a separately reviewed environment change. A declaration is not installed-runtime evidence."
+    },
+    {
+      "name": "Replit Nix environment channel",
+      "role": "Hosted package environment declaration",
+      "current": "stable-25_05 declared; exact Nix executable and resolved package versions unverified",
+      "latestStable": "Host-supported channel availability unverified; no standalone Nix version is established",
+      "check": "managed",
+      "source": "https://docs.replit.com/features/project-setup/configuration",
+      "evidence": ".replit [nix] channel",
+      "observedOn": "2026-10-26",
+      "updatePolicy": "Review available Replit channels and the actual environment before changing this declaration; do not infer a NixOS or Nix package-manager version from the channel name."
+    },
+    {
+      "name": "Google Fonts",
+      "role": "External web font resource",
+      "current": "CSS v2 requests DM Mono, Newsreader and Outfit; individual font build versions are unpinned and unknown",
+      "latestStable": "Vendor-managed CSS v2 API; individual font freshness not established",
+      "check": "managed",
+      "source": "https://developers.google.com/fonts/docs/css2",
+      "evidence": "src/styles.css @import URL",
+      "observedOn": "2026-10-26",
+      "updatePolicy": "Google manages hosted responses. Verify font rendering on app changes; any self-hosting or version-pinning change needs a separate asset/licensing decision."
     }
   ],
   "excluded": [
     {
       "names": [
-        "TypeScript",
-        "Vite",
-        "Tailwind CSS",
-        "React",
         "Next.js"
       ],
-      "reason": "No application source, build configuration or installed dependency declaration. Mentions in skill guidance are not deployments."
+      "reason": "No Next.js source, configuration or dependency. The original September 18 exclusion of TypeScript, Vite, Tailwind CSS and React was superseded by the web edition; those packages are inventoried below."
     },
     {
       "names": [
@@ -285,7 +358,6 @@
     },
     {
       "names": [
-        "Replit",
         "Notion",
         "ChatGPT desktop",
         "VS Code",
@@ -293,7 +365,7 @@
         "Edge",
         "Windows Explorer"
       ],
-      "reason": "User tools or services are not declared project runtime dependencies. Replit connector reauthentication prevented host inspection."
+      "reason": "User tools or services are not declared solution runtime dependencies. Replit environment declarations are inventoried separately; live host installations remain unverified."
     }
   ],
   "unknowns": [
@@ -302,8 +374,8 @@
     "Installed versions on Replit or other computers are unverified."
   ],
   "applicationDependencies": {
-    "observedOn": "2026-09-20",
-    "sourceCommit": "6967e7a6c5d0618cd9acb20b56117690beac0951",
+    "observedOn": "2026-10-26",
+    "sourceCommit": "cc8befb9d36754fa94caa3ce08105ddda263644a",
     "evidence": [
       "package.json",
       "package-lock.json"
@@ -311,48 +383,88 @@
     "packages": {
       "@tailwindcss/vite": {
         "declared": "^4.3.3",
-        "locked": "4.3.3"
+        "locked": "4.3.3",
+        "latestStable": "4.3.3",
+        "source": "https://registry.npmjs.org/@tailwindcss%2Fvite/latest"
       },
       "@types/node": {
         "declared": "^26.6.2",
-        "locked": "26.6.2"
+        "locked": "26.6.2",
+        "latestStable": "26.6.5",
+        "source": "https://registry.npmjs.org/@types%2Fnode/latest"
       },
       "@types/react": {
         "declared": "^19.3.0",
-        "locked": "19.3.0"
+        "locked": "19.3.0",
+        "latestStable": "19.3.0",
+        "source": "https://registry.npmjs.org/@types%2Freact/latest"
       },
       "@types/react-dom": {
         "declared": "^19.3.0",
-        "locked": "19.3.0"
+        "locked": "19.3.0",
+        "latestStable": "19.3.0",
+        "source": "https://registry.npmjs.org/@types%2Freact-dom/latest"
       },
       "@vitejs/plugin-react": {
         "declared": "^6.1.1",
-        "locked": "6.1.1"
+        "locked": "6.1.1",
+        "latestStable": "6.1.2",
+        "source": "https://registry.npmjs.org/@vitejs%2Fplugin-react/latest"
       },
       "lucide-react": {
         "declared": "^1.47.0",
-        "locked": "1.47.0"
+        "locked": "1.47.0",
+        "latestStable": "1.61.0",
+        "source": "https://registry.npmjs.org/lucide-react/latest"
       },
       "react": {
         "declared": "^19.3.0",
-        "locked": "19.3.0"
+        "locked": "19.3.0",
+        "latestStable": "19.3.1",
+        "source": "https://registry.npmjs.org/react/latest"
       },
       "react-dom": {
         "declared": "^19.3.0",
-        "locked": "19.3.0"
+        "locked": "19.3.0",
+        "latestStable": "19.3.1",
+        "source": "https://registry.npmjs.org/react-dom/latest"
       },
       "tailwindcss": {
         "declared": "^4.3.3",
-        "locked": "4.3.3"
+        "locked": "4.3.3",
+        "latestStable": "4.3.3",
+        "source": "https://registry.npmjs.org/tailwindcss/latest"
       },
       "typescript": {
         "declared": "^7.0.2",
-        "locked": "7.0.2"
+        "locked": "7.0.2",
+        "latestStable": "7.0.2",
+        "source": "https://registry.npmjs.org/typescript/latest"
       },
       "vite": {
-        "declared": "^8.3.0",
-        "locked": "8.3.0"
+        "declared": "^8.3.4",
+        "locked": "8.3.4",
+        "latestStable": "8.3.5",
+        "source": "https://registry.npmjs.org/vite/latest"
       }
-    }
+    },
+    "releasesCheckedOn": "2026-10-27",
+    "updatePolicy": "Compare each direct package with the official npm latest stable endpoint. Dependabot owns package.json and package-lock.json changes, including compatible transitive resolutions. This checker only refreshes release references and reports lock drift; it never edits npm manifests or lockfiles.",
+    "lockfilePackageEntries": 115
+  },
+  "inventoryReconciledOn": "2026-10-26",
+  "completionInspection": {
+    "asOfClientDate": "2026-10-26",
+    "initialReleaseReportGeneratedAtUtc": "2026-10-27T03:24:01.447909+00:00"
+  },
+  "workstationObservation": {
+    "observedOnClientDate": "2026-10-26",
+    "evidence": "Read-only local command versions; these are separate from CI pins and Replit declarations.",
+    "gitForWindows": "2.56.0.windows.3",
+    "pythonDefault": "3.14.0rc1",
+    "pythonExplicitHelper": "3.13.14",
+    "node": "24.11.1",
+    "npm": "11.6.2",
+    "githubCli": "2.96.0"
   }
 }

@@ -13,7 +13,7 @@ import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,6 +71,9 @@ def latest_for(check):
         value = match[1]
     elif check == "npm":
         value = get_json("https://registry.npmjs.org/npm/latest")["version"]
+    elif check.startswith("npm-package:"):
+        package = quote(check.split(":", 1)[1], safe="@")
+        value = get_json(f"https://registry.npmjs.org/{package}/latest")["version"]
     elif check in {"manual", "managed", "standard", "provenance"}:
         return None
     else:
@@ -81,55 +84,93 @@ def latest_for(check):
 
 def audit(manifest, root, resolver=latest_for):
     rows, errors, cache = [], [], {}
-    for item in manifest["technologies"]:
-        check = item["check"]
+
+    def add_row(name, check, previous, pin=None, pin_file=None):
         try:
             if check not in cache:
                 cache[check] = resolver(check)
             latest = cache[check]
             if latest is None:
-                continue
-            previous = item["latestStable"]
-            if version_key(latest) < version_key(previous):
+                return
+            if previous is not None and version_key(latest) < version_key(previous):
                 raise ValueError(f"Source regressed from {previous} to {latest}; refusing downgrade")
-            pin_file = PIN_FILES.get(check)
-            pin = (root / pin_file).read_text(encoding="utf-8").strip() if pin_file else None
+            if pin_file:
+                pin = (root / pin_file).read_text(encoding="utf-8").strip()
             if pin is not None and version_key(latest) < version_key(pin):
                 raise ValueError(f"Source {latest} is older than repository pin {pin}")
-            rows.append({"name": item["name"], "check": check, "previous": previous,
+            rows.append({"name": name, "check": check, "previous": previous,
                          "latest": latest, "pin": pin, "pinFile": pin_file,
                          "changed": latest != previous or (pin is not None and pin != latest)})
         except Exception as error:
-            errors.append(f"{item['name']}: {error}")
+            errors.append(f"{name}: {error}")
+
+    for item in manifest["technologies"]:
+        add_row(item["name"], item["check"], item["latestStable"],
+                pin_file=PIN_FILES.get(item["check"]))
+
+    application = manifest.get("applicationDependencies")
+    if application is not None:
+        try:
+            package = json.loads((root / "package.json").read_text(encoding="utf-8"))
+            lock = json.loads((root / "package-lock.json").read_text(encoding="utf-8"))
+            declared = {}
+            for section in ("dependencies", "devDependencies", "optionalDependencies", "peerDependencies"):
+                declared.update(package.get(section, {}))
+            recorded = application["packages"]
+            missing = sorted(declared.keys() - recorded.keys())
+            removed = sorted(recorded.keys() - declared.keys())
+            if missing:
+                errors.append(f"Root npm inventory: missing direct dependencies: {', '.join(missing)}")
+            if removed:
+                errors.append(f"Root npm inventory: no longer declared: {', '.join(removed)}")
+            for name in sorted(declared.keys() & recorded.keys()):
+                entry = lock["packages"].get(f"node_modules/{name}", {})
+                if "version" not in entry:
+                    errors.append(f"{name}: no resolved version in package-lock.json")
+                    continue
+                add_row(name, f"npm-package:{name}", recorded[name].get("latestStable"),
+                        pin=entry["version"])
+        except Exception as error:
+            errors.append(f"Root npm inventory: {error}")
     return rows, errors
 
 
 def render_report(rows, errors):
     lines = ["# Technology release check", "",
+             f"Report generated at (UTC): {datetime.now(timezone.utc).isoformat()}", "",
              "Machine versions and historical artifact producers remain audit evidence.",
              "A refreshed release reference is not an installed-tool upgrade.", "",
-             "| Technology | Recorded stable | Latest stable | Repository pin | Result |",
+             "| Technology | Recorded stable | Latest stable | Repository pin or lock | Result |",
              "| --- | --- | --- | --- | --- |"]
     for row in rows:
-        lines.append(f"| {row['name']} | {row['previous']} | {row['latest']} | "
+        lines.append(f"| {row['name']} | {row['previous'] or 'not recorded'} | {row['latest']} | "
                      f"{row['pin'] or 'not pinned'} | {'update available' if row['changed'] else 'current'} |")
     if errors:
         lines += ["", "## Incomplete checks", ""] + [f"- {error}" for error in errors]
         lines += ["", "No update files were written. Retry after correcting source access or data."]
     lines += ["", "Python and Node LTS pins are candidates and must pass helper tests before merging.",
-              "Dependabot updates Action references. Git, npm, CLI and WeasyPrint require the",
+              "Root npm versions are read from the current lockfile; Dependabot owns package and lockfile updates.",
+              "Dependabot also updates Action references. Git, npm, CLI and WeasyPrint require the",
               "review steps in docs/technology-audit.md. Standards are reviewed quarterly.", ""]
     return "\n".join(lines)
 
 
 def prepare_updates(manifest, rows, root, manifest_path):
-    if not any(row["changed"] for row in rows):
+    # npm lock drift is reported, but it must not create metadata-only date churn.
+    if not any(row["latest"] != row["previous"] or
+               (row["pinFile"] and row["pin"] != row["latest"]) for row in rows):
         return False
     updated = copy.deepcopy(manifest)
     by_check = {row["check"]: row for row in rows}
     for item in updated["technologies"]:
         if item["check"] in by_check:
             item["latestStable"] = by_check[item["check"]]["latest"]
+    application = updated.get("applicationDependencies")
+    if application is not None:
+        for name, item in application["packages"].items():
+            if f"npm-package:{name}" in by_check:
+                item["latestStable"] = by_check[f"npm-package:{name}"]["latest"]
+        application["releasesCheckedOn"] = datetime.now(timezone.utc).date().isoformat()
     updated["releasesCheckedOn"] = datetime.now(timezone.utc).date().isoformat()
     payloads = {manifest_path: json.dumps(updated, indent=2, ensure_ascii=False) + "\n"}
     for row in rows:
