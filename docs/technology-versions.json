@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "auditedOn": "2026-09-18",
-  "releasesCheckedOn": "2026-11-23",
+  "releasesCheckedOn": "2026-11-29",
   "auditCommit": "cbb225d9980d49ebc01129120a9b16a368447c6f",
   "scope": "Publication artifacts, maintenance automation, bundled executable skill helpers, and the static web edition. Historical technology current fields remain dated audit observations, not repository pins. applicationDependencies records its separately dated source observation; live checks read the actual root manifest and lockfile.",
   "technologies": [
@@ -69,7 +69,7 @@
       "name": "GitHub CLI",
       "role": "Workflow issue and pull-request administration",
       "current": "2.96.0 local; hosted runner version is not pinned",
-      "latestStable": "2.105.0",
+      "latestStable": "2.106.0",
       "check": "github-release:cli/cli",
       "source": "https://github.com/cli/cli/releases/latest",
       "evidence": "gh --version; existing workflow uses gh",
@@ -390,13 +390,13 @@
       "@types/node": {
         "declared": "^26.6.2",
         "locked": "26.6.2",
-        "latestStable": "26.6.6",
+        "latestStable": "26.6.11",
         "source": "https://registry.npmjs.org/@types%2Fnode/latest"
       },
       "@types/react": {
         "declared": "^19.3.0",
         "locked": "19.3.0",
-        "latestStable": "19.3.0",
+        "latestStable": "19.3.3",
         "source": "https://registry.npmjs.org/@types%2Freact/latest"
       },
       "@types/react-dom": {
@@ -414,7 +414,7 @@
       "lucide-react": {
         "declared": "^1.47.0",
         "locked": "1.47.0",
-        "latestStable": "1.78.0",
+        "latestStable": "1.83.0",
         "source": "https://registry.npmjs.org/lucide-react/latest"
       },
       "react": {
@@ -444,11 +444,11 @@
       "vite": {
         "declared": "^8.3.4",
         "locked": "8.3.4",
-        "latestStable": "8.3.8",
+        "latestStable": "8.4.0",
         "source": "https://registry.npmjs.org/vite/latest"
       }
     },
-    "releasesCheckedOn": "2026-11-23",
+    "releasesCheckedOn": "2026-11-29",
     "updatePolicy": "Compare each direct package with the official npm latest stable endpoint. Dependabot owns package.json and package-lock.json changes, including compatible transitive resolutions. This checker only refreshes release references and reports lock drift; it never edits npm manifests or lockfiles.",
     "lockfilePackageEntries": 115
   },
