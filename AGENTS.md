@@ -17,7 +17,7 @@ The repository contains a long-form AI explainer package. The visible title in t
 
 > GPTs Unplugged: The Wild Ride of AI Chatbots (and How OverKill Hill Is Pushing the Limits)
 
-The essay explains GPTs and their evolution, compares OpenAI GPTs with Google Gemini Gems and Microsoft Copilot Studio, discusses AI limitations and governance, and presents OverKill Hill P3 tools including Gleefully Tools, BFS, BrandGuard, Foundry, Ask Jamie, HomeEstimate-R, and Unnocked Truth.
+The essay explains GPTs and their evolution, compares OpenAI GPTs with Google Gemini Gems and Microsoft Copilot Studio, discusses AI limitations and governance, and presents OverKill Hill P3 tools including Gleefully Tools, BrandGuard, Foundry, Ask Jamie, HomeEstimate-R, and Unnocked Truth.
 
 The package includes an editable DOCX, a PDF publication, and eight 1200 x 627 PNG assets that appear intended for a social or LinkedIn series.
 
